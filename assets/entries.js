@@ -201,6 +201,18 @@ window.MUSIC_ENTRIES = {
       kind: "original",
       duration: 154,
       placeholder: false
+    },
+    {
+      title: "Original with Friends 3 (title TBD)",
+      artist: "Isaac Young",
+      description: "Original recorded with friends. Title still to be confirmed.",
+      audio: "assets/audio/original-with-friends-3-title-tbd.mp3",
+      waveform: "assets/audio/waveforms/original-with-friends-3-title-tbd.json",
+      cover: "assets/audio/covers/original-with-friends-3-title-tbd.svg",
+      kind: "original",
+      note: "with friends",
+      duration: 180,
+      placeholder: false
     }
   ]
 
