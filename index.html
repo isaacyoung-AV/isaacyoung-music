@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isaac Young · Music</title>
 <meta name="description" content="Music by Isaac Young: band performances, solo originals and covers, and audio tracks.">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#120d09">
 <meta property="og:title" content="Isaac Young · Music">
 <meta property="og:description" content="Band performances, solo recordings, and original tracks.">
 <meta property="og:type" content="website">
@@ -23,10 +23,10 @@
     <a class="brand" href="#top" aria-label="Isaac Young Music, back to top">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32">
-          <circle cx="16" cy="16" r="14.5" fill="#0a101c" stroke="#7eb0ff" stroke-width="1.4"/>
-          <circle cx="16" cy="16" r="11" fill="none" stroke="#2a3a55" stroke-width=".8"/>
-          <circle cx="16" cy="16" r="7.5" fill="none" stroke="#2a3a55" stroke-width=".8"/>
-          <circle cx="16" cy="16" r="3.2" fill="#c9d6e8"/>
+          <circle cx="16" cy="16" r="14.5" fill="#1a130e" stroke="#e0a24a" stroke-width="1.4"/>
+          <circle cx="16" cy="16" r="11" fill="none" stroke="#3d2e20" stroke-width=".8"/>
+          <circle cx="16" cy="16" r="7.5" fill="none" stroke="#3d2e20" stroke-width=".8"/>
+          <circle cx="16" cy="16" r="3.2" fill="#f0c078"/>
         </svg>
       </span>
       <span class="brand-name">Isaac Young</span>
@@ -44,23 +44,23 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="name">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Orlando, FL · late-night sessions</p>
-        <h1 id="name">Isaac Young</h1>
-        <p class="tagline">Band performances, solo recordings, and original tracks.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#band">Band videos</a>
-          <a class="btn" href="#solo">Solo videos</a>
-          <a class="btn" href="#tracks">Audio tracks</a>
-        </div>
+    <figure class="hero-banner">
+      <picture>
+        <source media="(max-width: 700px)" type="image/webp" srcset="assets/hero/kit-studio-mobile.webp">
+        <source media="(max-width: 700px)" srcset="assets/hero/kit-studio-mobile.jpg">
+        <source type="image/webp" srcset="assets/hero/kit-studio.webp">
+        <img src="assets/hero/kit-studio.jpg" width="2400" height="780" alt="Isaac Young's drum kit in a wood-paneled studio, Meinl cymbals and sticks on the snare">
+      </picture>
+    </figure>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Orlando, FL · late-night sessions</p>
+      <h1 id="name">Isaac Young</h1>
+      <p class="tagline">Band performances, solo recordings, and original tracks.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#band">Band videos</a>
+        <a class="btn" href="#solo">Solo videos</a>
+        <a class="btn" href="#tracks">Audio tracks</a>
       </div>
-      <figure class="hero-photo">
-        <picture>
-          <source type="image/webp" srcset="assets/hero/isaac-snare.webp">
-          <img src="assets/hero/isaac-snare.jpg" width="1200" height="1600" alt="Isaac Young at the kit, crossed sticks on an Evans snare under blue stage light">
-        </picture>
-      </figure>      </div>
     </div>
   </section>
 
@@ -77,11 +77,19 @@
 
   <section id="solo" class="section section-alt" aria-labelledby="solo-h">
     <div class="wrap">
-      <p class="kicker">
-        02 / Solo
-      </p>
-      <h2 id="solo-h">Solo</h2>
-      <p class="lead">Songs and videos Isaac recorded on his own. Originals are his writing; covers are tagged separately.</p>
+      <div class="solo-intro">
+        <div>
+          <p class="kicker">02 / Solo</p>
+          <h2 id="solo-h">Solo</h2>
+          <p class="lead">Songs and videos Isaac recorded on his own. Originals are his writing; covers are tagged separately.</p>
+        </div>
+        <figure class="solo-accent">
+          <picture>
+            <source type="image/webp" srcset="assets/hero/isaac-snare.webp">
+            <img src="assets/hero/isaac-snare.jpg" width="1200" height="1600" alt="Drummer's-eye view of crossed sticks on an Evans snare under blue stage light">
+          </picture>
+        </figure>
+      </div>
       <h3 class="subhead" id="solo-originals-h">Originals</h3>
       <div class="grid" id="solo-originals"></div>
       <h3 class="subhead" id="solo-covers-h">Covers</h3>
