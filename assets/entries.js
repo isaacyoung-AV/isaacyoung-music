@@ -225,6 +225,17 @@ window.MUSIC_ENTRIES = {
       note: "with friends",
       duration: 132,
       placeholder: false
+    },
+    {
+      title: "Original (title TBD)",
+      artist: "Isaac Young",
+      description: "Original. Title still to be confirmed.",
+      audio: "assets/audio/original-title-tbd.mp3",
+      waveform: "assets/audio/waveforms/original-title-tbd.json",
+      cover: "assets/audio/covers/original-title-tbd.svg",
+      kind: "original",
+      duration: 159,
+      placeholder: false
     }
   ]
 
