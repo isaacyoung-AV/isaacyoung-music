@@ -109,22 +109,14 @@ window.MUSIC_ENTRIES = {
 
   originals: [
     {
-      title: "Act 58",
-      description: "Solo original · video by isaacdrums",
-      youtubeId: "-6gaF2-HU84",
+      title: "This October Song",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/this-october-song.mp3",
+      waveform: "assets/audio/waveforms/this-october-song.json",
+      cover: "assets/audio/covers/this-october-song.svg",
       kind: "original",
-      placeholder: false
-    },
-    {
-      title: "PickleSalad",
-      artist: "Forever My Nightmare",
-      description: "Original recorded with friends.",
-      audio: "assets/audio/picklesalad.mp3",
-      waveform: "assets/audio/waveforms/picklesalad.json",
-      cover: "assets/audio/covers/picklesalad.svg",
-      kind: "original",
-      note: "with friends",
-      duration: 244,
+      duration: 197,
       placeholder: false
     },
     {
@@ -154,6 +146,18 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
+      title: "PickleSalad",
+      artist: "Forever My Nightmare",
+      description: "Original recorded with friends.",
+      audio: "assets/audio/picklesalad.mp3",
+      waveform: "assets/audio/waveforms/picklesalad.json",
+      cover: "assets/audio/covers/picklesalad.svg",
+      kind: "original",
+      note: "with friends",
+      duration: 244,
+      placeholder: false
+    },
+    {
       title: "Jazzy Jeff Demo",
       artist: "Isaac Young",
       description: "Original recorded with friends.",
@@ -163,6 +167,13 @@ window.MUSIC_ENTRIES = {
       kind: "original",
       note: "with friends",
       duration: 119,
+      placeholder: false
+    },
+    {
+      title: "Act 58",
+      description: "Solo original · video by isaacdrums",
+      youtubeId: "-6gaF2-HU84",
+      kind: "original",
       placeholder: false
     },
     {
@@ -209,17 +220,6 @@ window.MUSIC_ENTRIES = {
       cover: "assets/audio/covers/theme-song.svg",
       kind: "original",
       duration: 159,
-      placeholder: false
-    },
-    {
-      title: "This October Song",
-      artist: "Isaac Young",
-      description: "Original.",
-      audio: "assets/audio/this-october-song.mp3",
-      waveform: "assets/audio/waveforms/this-october-song.json",
-      cover: "assets/audio/covers/this-october-song.svg",
-      kind: "original",
-      duration: 197,
       placeholder: false
     },
     {
