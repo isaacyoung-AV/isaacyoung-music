@@ -144,11 +144,12 @@ window.MUSIC_ENTRIES = {
     {
       title: "PickleSalad",
       artist: "Forever My Nightmare",
-      description: "Audio track · type still to be confirmed",
+      description: "Original recorded with friends.",
       audio: "assets/audio/picklesalad.mp3",
       waveform: "assets/audio/waveforms/picklesalad.json",
       cover: "assets/audio/covers/picklesalad.svg",
-      kind: "tbd",
+      kind: "original",
+      note: "with friends",
       duration: 244,
       placeholder: false
     },
