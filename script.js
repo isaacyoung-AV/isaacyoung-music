@@ -244,11 +244,11 @@
       const x = (i / n) * w;
       const amp = Math.max(0.04, peaks[i]) * (h * 0.46);
       const played = i / n <= progress;
-      waveCtx.fillStyle = played ? "#ff5d3a" : "rgba(196,168,180,0.42)";
+      waveCtx.fillStyle = played ? "#5b9cff" : "rgba(143,160,184,0.42)";
       waveCtx.fillRect(x, mid - amp, barW, amp * 2);
     }
     if (progress > 0) {
-      waveCtx.fillStyle = "#ffc44d";
+      waveCtx.fillStyle = "#c9d6e8";
       waveCtx.fillRect(progress * w, 8, Math.max(dpr, 2 * dpr), h - 16);
     }
   }
@@ -288,20 +288,20 @@
       eqCtx.stroke();
       eqCtx.beginPath();
       eqCtx.arc(0, 0, radius - 6 * dpr, Math.PI, 0);
-      eqCtx.strokeStyle = "rgba(255,93,58,0.22)";
+      eqCtx.strokeStyle = "rgba(91,156,255,0.28)";
       eqCtx.lineWidth = 8 * dpr;
       eqCtx.stroke();
       const ang = Math.PI + Math.max(0, Math.min(1, value)) * Math.PI;
       eqCtx.beginPath();
       eqCtx.moveTo(0, 0);
       eqCtx.lineTo(Math.cos(ang) * (radius - 4 * dpr), Math.sin(ang) * (radius - 4 * dpr));
-      eqCtx.strokeStyle = "#ffc44d";
+      eqCtx.strokeStyle = "#c9d6e8";
       eqCtx.lineWidth = 2.5 * dpr;
       eqCtx.lineCap = "round";
       eqCtx.stroke();
       eqCtx.beginPath();
       eqCtx.arc(0, 0, 3.5 * dpr, 0, Math.PI * 2);
-      eqCtx.fillStyle = "#ff5d3a";
+      eqCtx.fillStyle = "#5b9cff";
       eqCtx.fill();
       eqCtx.restore();
       eqCtx.fillStyle = "rgba(196,168,180,0.85)";
