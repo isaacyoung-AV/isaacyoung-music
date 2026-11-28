@@ -31,6 +31,9 @@
        waveform: "assets/audio/waveforms/my-track.json", // optional precomputed peaks
        cover: "assets/audio/covers/my-track.svg",
        kind: "original" | "cover" | "tbd",  // "tbd" until the type is confirmed
+       note: "with friends",                 // optional extra badge
+       videoComingSoon: true,                // optional "Video coming soon" badge
+       youtubeId: "", video: "",             // fill later when a video is ready
        duration: 244,                        // seconds, optional
        placeholder: false
      }
@@ -127,14 +130,13 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      // PLACEHOLDER: replace — add a laptop video file under assets/video/
-      // and set video: "assets/video/your-file.mp4" (and a poster if you have one).
-      title: "PLACEHOLDER: replace — Solo laptop video",
-      description: "A solo video recorded on Isaac's laptop. Add a file under assets/video/ and set the video path in this entry.",
-      video: "",
-      poster: "assets/thumbs/placeholder-solo-video.svg",
-      kind: "original",
-      placeholder: true
+      title: "Solo Cover (title TBD)",
+      description: "Solo cover, recorded as a laptop/phone video. Title still to be confirmed.",
+      video: "assets/video/solo-cover-title-tbd.mp4",
+      poster: "assets/thumbs/solo-cover-title-tbd.jpg",
+      kind: "cover",
+      orientation: "portrait",
+      placeholder: false
     }
   ],
 
@@ -151,24 +153,43 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      // PLACEHOLDER: replace — add an MP3 under assets/audio/
-      title: "PLACEHOLDER: replace — Track 2",
-      artist: "Title TBD",
-      description: "Add an audio file under assets/audio/ and set the audio path in this entry.",
-      audio: "",
-      cover: "assets/audio/covers/placeholder-track-2.svg",
-      kind: "tbd",
-      placeholder: true
+      title: "Original with Friends (title TBD)",
+      artist: "Isaac Young",
+      description: "Original recorded with friends. Title still to be confirmed.",
+      audio: "assets/audio/original-with-friends-title-tbd.mp3",
+      waveform: "assets/audio/waveforms/original-with-friends-title-tbd.json",
+      cover: "assets/audio/covers/original-with-friends-title-tbd.svg",
+      kind: "original",
+      note: "with friends",
+      duration: 186,
+      placeholder: false
     },
     {
-      // PLACEHOLDER: replace — add an MP3 under assets/audio/
-      title: "PLACEHOLDER: replace — Track 3",
-      artist: "Title TBD",
-      description: "Add an audio file under assets/audio/ and set the audio path in this entry.",
-      audio: "",
-      cover: "assets/audio/covers/placeholder-track-3.svg",
-      kind: "tbd",
-      placeholder: true
+      title: "Solo Original (title TBD)",
+      artist: "Isaac Young",
+      description: "Solo original. Video coming soon — add a youtubeId or video path later.",
+      audio: "assets/audio/solo-original-title-tbd.mp3",
+      waveform: "assets/audio/waveforms/solo-original-title-tbd.json",
+      cover: "assets/audio/covers/solo-original-title-tbd.svg",
+      kind: "original",
+      videoComingSoon: true,
+      youtubeId: "",
+      video: "",
+      duration: 184,
+      placeholder: false
+    },
+    {
+      title: "Original with Friends 2 (title TBD)",
+      artist: "Isaac Young",
+      description: "Original recorded with friends. Title still to be confirmed.",
+      audio: "assets/audio/original-with-friends-2-title-tbd.mp3",
+      waveform: "assets/audio/waveforms/original-with-friends-2-title-tbd.json",
+      cover: "assets/audio/covers/original-with-friends-2-title-tbd.svg",
+      kind: "original",
+      note: "with friends",
+      duration: 119,
+      placeholder: false
     }
   ]
+
 };

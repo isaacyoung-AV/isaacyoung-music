@@ -73,7 +73,7 @@ h1{font-size:clamp(52px,9vw,112px);font-weight:600;letter-spacing:-.04em;line-he
 h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}
 .lead{color:var(--muted);max-width:42em;margin:0 0 40px}
 .subhead{font-size:clamp(22px,2.4vw,28px);margin:48px 0 22px;color:var(--gold)}
-.grid{display:grid;grid-template-columns:1fr;gap:22px}
+.grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
 @media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
 @media (min-width:1100px){.grid{grid-template-columns:1fr 1fr 1fr}}
 
@@ -98,6 +98,11 @@ h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}
 .badge-cover{background:transparent;color:var(--gold);border:1px solid rgba(232,193,122,.45)}
 .badge-tbd{background:transparent;color:var(--muted);border:1px dashed var(--line2)}
 .badge-placeholder{background:rgba(232,193,122,.12);color:var(--gold);border:1px dashed var(--gold)}
+.badge-note{background:transparent;color:var(--muted);border:1px solid var(--line2)}
+.badge-soon{background:rgba(232,193,122,.1);color:var(--gold);border:1px solid rgba(232,193,122,.4)}
+.media.is-portrait{aspect-ratio:9/16;background:#0a0705}
+.media.is-portrait video{object-fit:contain}
+
 
 /* PLAYER */
 .player{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding:24px;background:
@@ -108,6 +113,7 @@ h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}
 .player-artist{margin:0 0 4px;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .player-title{font-size:clamp(26px,3vw,36px);margin:0 8px 0 0;display:inline;vertical-align:middle}
 .player-meta .badge{vertical-align:middle;margin-left:8px}
+.player-badges{display:inline-flex;margin:8px 0 0}
 .eq{display:block;width:100%;max-width:320px;height:40px;margin:16px 0 8px}
 .wave-wrap{margin:8px 0 4px;height:88px}
 #wave{display:block;width:100%;height:88px;cursor:pointer;border-radius:8px}

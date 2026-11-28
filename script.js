@@ -19,14 +19,16 @@
     return n;
   }
 
-  function kindBadge(kind, placeholder) {
+  function kindBadge(entry) {
     const wrap = el("div", { class: "badges" });
-    if (placeholder) {
+    if (entry.placeholder) {
       wrap.appendChild(el("span", { class: "badge badge-placeholder", text: "Placeholder: replace" }));
     }
-    if (kind === "original") wrap.appendChild(el("span", { class: "badge badge-original", text: "Original" }));
-    else if (kind === "cover") wrap.appendChild(el("span", { class: "badge badge-cover", text: "Cover" }));
-    else if (kind === "tbd") wrap.appendChild(el("span", { class: "badge badge-tbd", text: "Type TBD" }));
+    if (entry.kind === "original") wrap.appendChild(el("span", { class: "badge badge-original", text: "Original" }));
+    else if (entry.kind === "cover") wrap.appendChild(el("span", { class: "badge badge-cover", text: "Cover" }));
+    else if (entry.kind === "tbd") wrap.appendChild(el("span", { class: "badge badge-tbd", text: "Type TBD" }));
+    if (entry.note) wrap.appendChild(el("span", { class: "badge badge-note", text: entry.note }));
+    if (entry.videoComingSoon) wrap.appendChild(el("span", { class: "badge badge-soon", text: "Video coming soon" }));
     return wrap.childNodes.length ? wrap : null;
   }
 
@@ -110,12 +112,15 @@
 
   function videoCard(entry) {
     const card = el("article", { class: "card" + (entry.placeholder ? " is-placeholder" : "") });
-    if (entry.youtubeId && !entry.placeholder) card.appendChild(youtubeLite(entry));
-    else if (entry.video && !entry.placeholder) card.appendChild(fileVideo(entry));
-    else card.appendChild(placeholderMedia(entry));
+    let mediaEl;
+    if (entry.youtubeId && !entry.placeholder) mediaEl = youtubeLite(entry);
+    else if (entry.video && !entry.placeholder) mediaEl = fileVideo(entry);
+    else mediaEl = placeholderMedia(entry);
+    if (entry.orientation === "portrait") mediaEl.classList.add("is-portrait");
+    card.appendChild(mediaEl);
 
     const body = el("div", { class: "card-body" });
-    const badges = kindBadge(entry.kind, entry.placeholder);
+    const badges = kindBadge(entry);
     if (badges) body.appendChild(badges);
     body.appendChild(el("h3", { text: entry.title || "Untitled" }));
     if (entry.description) body.appendChild(el("p", { text: entry.description }));
@@ -297,14 +302,15 @@
   }
 
   function setBadge(track) {
-    const label = track.placeholder ? "Placeholder: replace" : kindLabel(track.kind);
-    if (!label) {
+    $badge.hidden = false;
+    $badge.className = "badges player-badges";
+    $badge.innerHTML = "";
+    const group = kindBadge(track);
+    if (!group) {
       $badge.hidden = true;
       return;
     }
-    $badge.hidden = false;
-    $badge.textContent = label;
-    $badge.className = badgeClass(track.kind, track.placeholder);
+    while (group.firstChild) $badge.appendChild(group.firstChild);
   }
 
   function selectTrack(index, autoplay) {
@@ -391,11 +397,7 @@
       else if (track.kind === "tbd") subBits.push("Type TBD");
       mid.appendChild(el("div", { class: "ti-sub", text: subBits.join(" · ") }));
       btn.appendChild(mid);
-      const badges = el("div");
-      if (track.placeholder) badges.appendChild(el("span", { class: "badge badge-placeholder", text: "Replace" }));
-      else if (track.kind === "tbd") badges.appendChild(el("span", { class: "badge badge-tbd", text: "TBD" }));
-      else if (track.kind === "original") badges.appendChild(el("span", { class: "badge badge-original", text: "Original" }));
-      else if (track.kind === "cover") badges.appendChild(el("span", { class: "badge badge-cover", text: "Cover" }));
+      const badges = kindBadge(track) || el("div");
       btn.appendChild(badges);
       btn.appendChild(el("span", { class: "ti-dur", text: track.duration ? fmt(track.duration) : "" }));
       btn.addEventListener("click", function () {
