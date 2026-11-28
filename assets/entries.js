@@ -227,12 +227,12 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "Original (title TBD)",
+      title: "Theme Song",
       artist: "Isaac Young",
-      description: "Original. Title still to be confirmed.",
-      audio: "assets/audio/original-title-tbd.mp3",
-      waveform: "assets/audio/waveforms/original-title-tbd.json",
-      cover: "assets/audio/covers/original-title-tbd.svg",
+      description: "Original.",
+      audio: "assets/audio/theme-song.mp3",
+      waveform: "assets/audio/waveforms/theme-song.json",
+      cover: "assets/audio/covers/theme-song.svg",
       kind: "original",
       duration: 159,
       placeholder: false
