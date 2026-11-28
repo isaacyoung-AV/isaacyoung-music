@@ -166,12 +166,12 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "Solo Original (title TBD)",
+      title: "ElectroPhun",
       artist: "Isaac Young",
       description: "Solo original. Video coming soon — add a youtubeId or video path later.",
-      audio: "assets/audio/solo-original-title-tbd.mp3",
-      waveform: "assets/audio/waveforms/solo-original-title-tbd.json",
-      cover: "assets/audio/covers/solo-original-title-tbd.svg",
+      audio: "assets/audio/electrophun.mp3",
+      waveform: "assets/audio/waveforms/electrophun.json",
+      cover: "assets/audio/covers/electrophun.svg",
       kind: "original",
       videoComingSoon: true,
       youtubeId: "",
