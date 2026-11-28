@@ -189,12 +189,12 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "Original with Friends (title TBD)",
+      title: "Orions Angst",
       artist: "Isaac Young",
-      description: "Original recorded with friends. Title still to be confirmed.",
-      audio: "assets/audio/original-with-friends-title-tbd.mp3",
-      waveform: "assets/audio/waveforms/original-with-friends-title-tbd.json",
-      cover: "assets/audio/covers/original-with-friends-title-tbd.svg",
+      description: "Original recorded with friends.",
+      audio: "assets/audio/orions-angst.mp3",
+      waveform: "assets/audio/waveforms/orions-angst.json",
+      cover: "assets/audio/covers/orions-angst.svg",
       kind: "original",
       note: "with friends",
       duration: 132,
