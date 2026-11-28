@@ -203,12 +203,12 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "Original with Friends 3 (title TBD)",
+      title: "OrisAci",
       artist: "Isaac Young",
-      description: "Original recorded with friends. Title still to be confirmed.",
-      audio: "assets/audio/original-with-friends-3-title-tbd.mp3",
-      waveform: "assets/audio/waveforms/original-with-friends-3-title-tbd.json",
-      cover: "assets/audio/covers/original-with-friends-3-title-tbd.svg",
+      description: "Original recorded with friends.",
+      audio: "assets/audio/orisaci.mp3",
+      waveform: "assets/audio/waveforms/orisaci.json",
+      cover: "assets/audio/covers/orisaci.svg",
       kind: "original",
       note: "with friends",
       duration: 177,
