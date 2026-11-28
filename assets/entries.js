@@ -190,6 +190,17 @@ window.MUSIC_ENTRIES = {
       note: "with friends",
       duration: 119,
       placeholder: false
+    },
+    {
+      title: "Pre Fender Bender",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/pre-fender-bender.mp3",
+      waveform: "assets/audio/waveforms/pre-fender-bender.json",
+      cover: "assets/audio/covers/pre-fender-bender.svg",
+      kind: "original",
+      duration: 154,
+      placeholder: false
     }
   ]
 
