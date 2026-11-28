@@ -244,11 +244,11 @@
       const x = (i / n) * w;
       const amp = Math.max(0.04, peaks[i]) * (h * 0.46);
       const played = i / n <= progress;
-      waveCtx.fillStyle = played ? "#d4924a" : "rgba(181,154,132,0.45)";
+      waveCtx.fillStyle = played ? "#ff5d3a" : "rgba(196,168,180,0.42)";
       waveCtx.fillRect(x, mid - amp, barW, amp * 2);
     }
     if (progress > 0) {
-      waveCtx.fillStyle = "#f0b56a";
+      waveCtx.fillStyle = "#ffc44d";
       waveCtx.fillRect(progress * w, 8, Math.max(dpr, 2 * dpr), h - 16);
     }
   }
@@ -257,31 +257,60 @@
     if (!eqCtx || !$eq) return;
     const dpr = window.devicePixelRatio || 1;
     const cssW = $eq.clientWidth || 320;
-    const cssH = $eq.clientHeight || 40;
+    const cssH = $eq.clientHeight || 72;
     if ($eq.width !== Math.floor(cssW * dpr) || $eq.height !== Math.floor(cssH * dpr)) {
       $eq.width = Math.floor(cssW * dpr);
       $eq.height = Math.floor(cssH * dpr);
     }
     const w = $eq.width, h = $eq.height;
     eqCtx.clearRect(0, 0, w, h);
-    const bars = 32;
-    const bw = w / bars;
+    let left = 0, right = 0;
     if (analyser && !audio.paused) {
       const bins = new Uint8Array(analyser.frequencyBinCount);
       analyser.getByteFrequencyData(bins);
-      for (let i = 0; i < bars; i++) {
-        const v = bins[Math.floor(i * bins.length / bars)] / 255;
-        const bh = Math.max(2 * dpr, v * h);
-        eqCtx.fillStyle = "rgba(240,181,106," + (0.35 + v * 0.65) + ")";
-        eqCtx.fillRect(i * bw + dpr, h - bh, Math.max(dpr, bw - 2 * dpr), bh);
+      let l = 0, r = 0, ln = 0, rn = 0;
+      const mid = Math.floor(bins.length * 0.35);
+      for (let i = 0; i < bins.length; i++) {
+        if (i < mid) { l += bins[i]; ln++; }
+        else { r += bins[i]; rn++; }
       }
-    } else {
-      for (let i = 0; i < bars; i++) {
-        const bh = 3 * dpr + (i % 5) * dpr;
-        eqCtx.fillStyle = "rgba(181,154,132,0.28)";
-        eqCtx.fillRect(i * bw + dpr, h - bh, Math.max(dpr, bw - 2 * dpr), bh);
-      }
+      left = (ln ? l / ln : 0) / 255;
+      right = (rn ? r / rn : 0) / 255;
     }
+    function meter(cx, label, value) {
+      const radius = Math.min(h * 0.72, w * 0.18);
+      eqCtx.save();
+      eqCtx.translate(cx, h * 0.86);
+      eqCtx.beginPath();
+      eqCtx.arc(0, 0, radius, Math.PI, 0);
+      eqCtx.strokeStyle = "rgba(196,168,180,0.45)";
+      eqCtx.lineWidth = 3 * dpr;
+      eqCtx.stroke();
+      eqCtx.beginPath();
+      eqCtx.arc(0, 0, radius - 6 * dpr, Math.PI, 0);
+      eqCtx.strokeStyle = "rgba(255,93,58,0.22)";
+      eqCtx.lineWidth = 8 * dpr;
+      eqCtx.stroke();
+      const ang = Math.PI + Math.max(0, Math.min(1, value)) * Math.PI;
+      eqCtx.beginPath();
+      eqCtx.moveTo(0, 0);
+      eqCtx.lineTo(Math.cos(ang) * (radius - 4 * dpr), Math.sin(ang) * (radius - 4 * dpr));
+      eqCtx.strokeStyle = "#ffc44d";
+      eqCtx.lineWidth = 2.5 * dpr;
+      eqCtx.lineCap = "round";
+      eqCtx.stroke();
+      eqCtx.beginPath();
+      eqCtx.arc(0, 0, 3.5 * dpr, 0, Math.PI * 2);
+      eqCtx.fillStyle = "#ff5d3a";
+      eqCtx.fill();
+      eqCtx.restore();
+      eqCtx.fillStyle = "rgba(196,168,180,0.85)";
+      eqCtx.font = "600 " + (10 * dpr) + "px Outfit, system-ui, sans-serif";
+      eqCtx.textAlign = "center";
+      eqCtx.fillText(label, cx, h - 2 * dpr);
+    }
+    meter(w * 0.28, "VU L", left);
+    meter(w * 0.72, "VU R", right);
   }
 
   function loop() {
@@ -334,6 +363,7 @@
       $btn.disabled = true;
       $btn.classList.remove("is-playing");
       $btn.setAttribute("aria-label", "Play unavailable for placeholder");
+      if (document.getElementById("player")) document.getElementById("player").classList.remove("is-playing");
       return;
     }
     $btn.disabled = false;
@@ -344,6 +374,7 @@
     if (autoplay) play();
     else {
       $btn.classList.remove("is-playing");
+      if (document.getElementById("player")) document.getElementById("player").classList.remove("is-playing");
     }
   }
 
@@ -355,6 +386,7 @@
     audio.play().then(function () {
       $btn.classList.add("is-playing");
       $btn.setAttribute("aria-label", "Pause");
+      if (document.getElementById("player")) document.getElementById("player").classList.add("is-playing");
       startLoop();
     }).catch(function () {});
   }
@@ -363,6 +395,7 @@
     audio.pause();
     $btn.classList.remove("is-playing");
     $btn.setAttribute("aria-label", "Play");
+    if (document.getElementById("player")) document.getElementById("player").classList.remove("is-playing");
   }
 
   function toggle() {
@@ -423,6 +456,7 @@
   audio.addEventListener("ended", function () {
     $btn.classList.remove("is-playing");
     $btn.setAttribute("aria-label", "Play");
+    if (document.getElementById("player")) document.getElementById("player").classList.remove("is-playing");
     const next = tracks.findIndex(function (t, i) { return i > currentIndex && t.audio && !t.placeholder; });
     if (next !== -1) selectTrack(next, true);
     else drawWave();

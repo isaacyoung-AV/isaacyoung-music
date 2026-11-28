@@ -5,23 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isaac Young · Music</title>
 <meta name="description" content="Music by Isaac Young: band performances, solo originals and covers, and audio tracks.">
-<meta name="theme-color" content="#100b08">
+<meta name="theme-color" content="#140816">
 <meta property="og:title" content="Isaac Young · Music">
 <meta property="og:description" content="Band performances, solo recordings, and original tracks.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="studio-cables" aria-hidden="true">
+  <svg viewBox="0 0 1200 900" preserveAspectRatio="none">
+    <path d="M-20 120 C 200 80, 280 260, 520 210 S 860 40, 1220 160" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M-20 700 C 180 760, 420 620, 700 720 S 1000 820, 1220 680" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/>
+  </svg>
+</div>
+
 <header class="nav" id="top">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="Isaac Young Music, back to top">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="14.5" fill="#1a1018" stroke="#ff5d3a" stroke-width="1.4"/>
+          <circle cx="16" cy="16" r="11" fill="none" stroke="#3a2430" stroke-width=".8"/>
+          <circle cx="16" cy="16" r="7.5" fill="none" stroke="#3a2430" stroke-width=".8"/>
+          <circle cx="16" cy="16" r="3.2" fill="#ffc44d"/>
+        </svg>
+      </span>
       <span class="brand-name">Isaac Young</span>
       <span class="brand-sub">Music</span>
     </a>
@@ -39,7 +53,7 @@
   <section class="hero" aria-labelledby="name">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Orlando, FL</p>
+        <p class="eyebrow">Orlando, FL · late-night sessions</p>
         <h1 id="name">Isaac Young</h1>
         <p class="tagline">Band performances, solo recordings, and original tracks.</p>
         <div class="cta">
@@ -48,22 +62,191 @@
           <a class="btn" href="#tracks">Audio tracks</a>
         </div>
       </div>
-      <div class="hero-disc" aria-hidden="true"></div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- Original illustrated jam-space: kit, turntable, guitar, keys, mic, mixer, cassette -->
+        <svg class="hero-scene" viewBox="0 0 640 520" role="img">
+          <defs>
+            <radialGradient id="spot" cx="55%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffc44d" stop-opacity=".28"/>
+              <stop offset="55%" stop-color="#ff5d3a" stop-opacity=".08"/>
+              <stop offset="100%" stop-color="#140816" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6a3a28"/>
+              <stop offset="100%" stop-color="#3d2018"/>
+            </linearGradient>
+            <radialGradient id="vinylg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2a1a24"/>
+              <stop offset="70%" stop-color="#12080f"/>
+              <stop offset="100%" stop-color="#000"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="520" fill="url(#spot)"/>
+
+          <!-- cables -->
+          <path d="M40 430 C 160 390, 200 500, 340 450 S 520 400, 610 470" fill="none" stroke="#ff7a9a" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <path d="M20 300 C 90 340, 70 410, 150 430" fill="none" stroke="#ffc44d" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+
+          <!-- drum kit -->
+          <ellipse cx="128" cy="338" rx="86" ry="22" fill="#000" opacity=".28"/>
+          <circle cx="128" cy="292" r="78" fill="#f7efe6" stroke="#ff5d3a" stroke-width="7"/>
+          <circle cx="128" cy="292" r="66" fill="#2a151c" stroke="#ffc44d" stroke-width="2"/>
+          <text x="128" y="300" text-anchor="middle" fill="#ffc44d" font-family="Syne,sans-serif" font-size="22" font-weight="800">IY</text>
+          <!-- snare -->
+          <ellipse cx="128" cy="198" rx="42" ry="16" fill="#e8d8c8" stroke="#2a151c" stroke-width="3"/>
+          <ellipse cx="128" cy="190" rx="42" ry="16" fill="#f7efe6" stroke="#2a151c" stroke-width="3"/>
+          <line x1="96" y1="198" x2="90" y2="268" stroke="#c9c0b6" stroke-width="3"/>
+          <line x1="160" y1="198" x2="166" y2="268" stroke="#c9c0b6" stroke-width="3"/>
+          <!-- toms -->
+          <ellipse cx="86" cy="236" rx="26" ry="14" fill="#f7efe6" stroke="#2a151c" stroke-width="3"/>
+          <ellipse cx="176" cy="232" rx="28" ry="15" fill="#f7efe6" stroke="#2a151c" stroke-width="3"/>
+          <!-- hi-hat -->
+          <line x1="48" y1="170" x2="48" y2="330" stroke="#c9c0b6" stroke-width="3"/>
+          <ellipse cx="48" cy="168" rx="28" ry="7" fill="#ffc44d" stroke="#2a151c" stroke-width="2"/>
+          <ellipse cx="48" cy="174" rx="28" ry="7" fill="#e0a020" stroke="#2a151c" stroke-width="2"/>
+          <!-- crash -->
+          <line x1="204" y1="110" x2="204" y2="250" stroke="#c9c0b6" stroke-width="3"/>
+          <ellipse cx="204" cy="112" rx="40" ry="9" fill="#ffd56a" stroke="#2a151c" stroke-width="2" transform="rotate(-18 204 112)"/>
+          <!-- sticks resting -->
+          <line x1="150" y1="186" x2="230" y2="150" stroke="#6a3a28" stroke-width="4" stroke-linecap="round"/>
+          <line x1="158" y1="196" x2="242" y2="172" stroke="#8a5238" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- mic stand + condenser -->
+          <line x1="246" y1="400" x2="246" y2="200" stroke="#c9c0b6" stroke-width="3.5"/>
+          <line x1="230" y1="400" x2="262" y2="400" stroke="#c9c0b6" stroke-width="5" stroke-linecap="round"/>
+          <line x1="246" y1="200" x2="228" y2="168" stroke="#c9c0b6" stroke-width="3"/>
+          <rect x="210" y="142" width="22" height="40" rx="11" fill="#f7efe6" stroke="#2a151c" stroke-width="2" transform="rotate(-28 221 162)"/>
+          <rect x="214" y="148" width="14" height="18" rx="3" fill="#2a151c" transform="rotate(-28 221 162)"/>
+
+          <!-- turntable -->
+          <rect x="286" y="188" width="250" height="198" rx="18" fill="url(#wood)" stroke="#2a151c" stroke-width="3"/>
+          <rect x="300" y="202" width="222" height="170" rx="10" fill="#1a1014"/>
+          <g class="hero-vinyl">
+            <circle cx="408" cy="287" r="78" fill="url(#vinylg)" stroke="#3a2430" stroke-width="2"/>
+            <circle cx="408" cy="287" r="68" fill="none" stroke="#2c1c26" stroke-width="1"/>
+            <circle cx="408" cy="287" r="58" fill="none" stroke="#2c1c26" stroke-width="1"/>
+            <circle cx="408" cy="287" r="48" fill="none" stroke="#2c1c26" stroke-width="1"/>
+            <circle cx="408" cy="287" r="38" fill="none" stroke="#2c1c26" stroke-width="1"/>
+            <circle cx="408" cy="287" r="24" fill="#ff5d3a"/>
+            <circle cx="408" cy="287" r="8" fill="#140816"/>
+            <circle cx="408" cy="287" r="3" fill="#ffc44d"/>
+          </g>
+          <!-- tonearm -->
+          <g class="hero-arm">
+            <circle cx="512" cy="222" r="8" fill="#c9c0b6"/>
+            <path d="M512 222 L 448 268 L 438 274" fill="none" stroke="#e8d8c8" stroke-width="5" stroke-linecap="round"/>
+            <rect x="428" y="268" width="16" height="10" rx="2" fill="#ffc44d" transform="rotate(28 436 273)"/>
+          </g>
+          <!-- start/stop knob -->
+          <circle cx="508" cy="348" r="10" fill="#ff5d3a"/>
+          <circle cx="508" cy="348" r="4" fill="#f7efe6"/>
+
+          <!-- electric guitar leaning -->
+          <g transform="translate(548 96) rotate(16)">
+            <rect x="28" y="0" width="14" height="168" rx="4" fill="#6a3a28" stroke="#2a151c" stroke-width="2"/>
+            <rect x="32" y="8" width="6" height="150" fill="#ffc44d" opacity=".7"/>
+            <ellipse cx="35" cy="232" rx="42" ry="68" fill="#ff5d3a" stroke="#2a151c" stroke-width="3"/>
+            <ellipse cx="35" cy="248" rx="16" ry="16" fill="#1a1014"/>
+            <rect x="18" y="188" width="34" height="18" rx="3" fill="#c9c0b6"/>
+            <rect x="20" y="-18" width="30" height="28" rx="4" fill="#2a151c"/>
+            <circle cx="26" cy="-6" r="3" fill="#ffc44d"/>
+            <circle cx="35" cy="-10" r="3" fill="#ffc44d"/>
+            <circle cx="44" cy="-6" r="3" fill="#ffc44d"/>
+          </g>
+
+          <!-- keyboard -->
+          <g transform="translate(268 404)">
+            <rect x="0" y="0" width="280" height="58" rx="6" fill="#f7efe6" stroke="#2a151c" stroke-width="3"/>
+            <!-- white keys -->
+            <g fill="none" stroke="#2a151c" stroke-width="2">
+              <rect x="4" y="4" width="18" height="50"/>
+              <rect x="22" y="4" width="18" height="50"/>
+              <rect x="40" y="4" width="18" height="50"/>
+              <rect x="58" y="4" width="18" height="50"/>
+              <rect x="76" y="4" width="18" height="50"/>
+              <rect x="94" y="4" width="18" height="50"/>
+              <rect x="112" y="4" width="18" height="50"/>
+              <rect x="130" y="4" width="18" height="50"/>
+              <rect x="148" y="4" width="18" height="50"/>
+              <rect x="166" y="4" width="18" height="50"/>
+              <rect x="184" y="4" width="18" height="50"/>
+              <rect x="202" y="4" width="18" height="50"/>
+              <rect x="220" y="4" width="18" height="50"/>
+              <rect x="238" y="4" width="18" height="50"/>
+              <rect x="256" y="4" width="20" height="50"/>
+            </g>
+            <g fill="#1a1014">
+              <rect x="16" y="4" width="11" height="30"/>
+              <rect x="34" y="4" width="11" height="30"/>
+              <rect x="70" y="4" width="11" height="30"/>
+              <rect x="88" y="4" width="11" height="30"/>
+              <rect x="106" y="4" width="11" height="30"/>
+              <rect x="142" y="4" width="11" height="30"/>
+              <rect x="160" y="4" width="11" height="30"/>
+              <rect x="196" y="4" width="11" height="30"/>
+              <rect x="214" y="4" width="11" height="30"/>
+              <rect x="232" y="4" width="11" height="30"/>
+            </g>
+          </g>
+
+          <!-- mixer -->
+          <g transform="translate(20 400)">
+            <rect x="0" y="0" width="150" height="96" rx="8" fill="#24141c" stroke="#ff7a9a" stroke-width="2"/>
+            <g fill="#ffc44d">
+              <circle cx="22" cy="18" r="6"/><circle cx="48" cy="18" r="6"/>
+              <circle cx="74" cy="18" r="6"/><circle cx="100" cy="18" r="6"/>
+              <circle cx="126" cy="18" r="6"/>
+            </g>
+            <!-- fader slots -->
+            <g stroke="#c4a8b4" stroke-width="3">
+              <line x1="22" y1="36" x2="22" y2="86"/>
+              <line x1="48" y1="36" x2="48" y2="86"/>
+              <line x1="74" y1="36" x2="74" y2="86"/>
+              <line x1="100" y1="36" x2="100" y2="86"/>
+              <line x1="126" y1="36" x2="126" y2="86"/>
+            </g>
+            <g fill="#ff5d3a">
+              <rect x="15" y="54" width="14" height="10" rx="2"/>
+              <rect x="41" y="44" width="14" height="10" rx="2"/>
+              <rect x="67" y="62" width="14" height="10" rx="2"/>
+              <rect x="93" y="50" width="14" height="10" rx="2"/>
+              <rect x="119" y="40" width="14" height="10" rx="2"/>
+            </g>
+          </g>
+
+          <!-- cassette -->
+          <g transform="translate(172 428) rotate(-8)">
+            <rect x="0" y="0" width="86" height="54" rx="5" fill="#ffc44d" stroke="#2a151c" stroke-width="2.5"/>
+            <rect x="8" y="8" width="70" height="26" rx="3" fill="#1a1014"/>
+            <circle cx="26" cy="21" r="8" fill="#f7efe6"/>
+            <circle cx="26" cy="21" r="3" fill="#1a1014"/>
+            <circle cx="60" cy="21" r="8" fill="#f7efe6"/>
+            <circle cx="60" cy="21" r="3" fill="#1a1014"/>
+            <rect x="18" y="40" width="50" height="8" rx="2" fill="#ff5d3a"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
   <section id="band" class="section" aria-labelledby="band-h">
     <div class="wrap">
-      <p class="kicker">01 / Band</p>
+      <p class="kicker">
+        <svg class="kicker-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="16" cy="10" rx="5" ry="2.2" fill="currentColor"/><line x1="8" y1="18" x2="5" y2="28" stroke="currentColor" stroke-width="2"/><line x1="24" y1="18" x2="27" y2="28" stroke="currentColor" stroke-width="2"/></svg>
+        01 / Band
+      </p>
       <h2 id="band-h">Band</h2>
       <p class="lead">Music Isaac played in with bands. Click a thumbnail to watch.</p>
       <div class="grid" id="band-grid"></div>
     </div>
   </section>
 
-  <section id="solo" class="section" aria-labelledby="solo-h">
+  <section id="solo" class="section section-alt" aria-labelledby="solo-h">
     <div class="wrap">
-      <p class="kicker">02 / Solo</p>
+      <p class="kicker">
+        <svg class="kicker-icon" viewBox="0 0 32 32" aria-hidden="true"><line x1="16" y1="28" x2="16" y2="12" stroke="currentColor" stroke-width="2"/><line x1="10" y1="28" x2="22" y2="28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="12" y="4" width="8" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        02 / Solo
+      </p>
       <h2 id="solo-h">Solo</h2>
       <p class="lead">Songs and videos Isaac recorded on his own. Originals are his writing; covers are tagged separately.</p>
       <h3 class="subhead" id="solo-originals-h">Originals</h3>
@@ -75,18 +258,33 @@
 
   <section id="tracks" class="section" aria-labelledby="tracks-h">
     <div class="wrap">
-      <p class="kicker">03 / Tracks</p>
+      <p class="kicker">
+        <svg class="kicker-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>
+        03 / Tracks
+      </p>
       <h2 id="tracks-h">Tracks</h2>
       <p class="lead">Audio-only recordings. Press play, seek on the waveform, or pick a track from the list.</p>
 
       <div class="player" id="player">
-        <img class="player-cover" id="player-cover" alt="">
+        <div class="player-platter">
+          <div class="vinyl" aria-hidden="true">
+            <span class="vinyl-grooves"></span>
+            <img class="player-cover" id="player-cover" alt="">
+            <span class="vinyl-spindle"></span>
+          </div>
+          <div class="tonearm" aria-hidden="true">
+            <span class="tonearm-base"></span>
+            <span class="tonearm-shaft"></span>
+            <span class="tonearm-head"></span>
+          </div>
+        </div>
         <div class="player-main">
           <div class="player-meta">
             <p class="player-artist" id="player-artist"></p>
             <h3 class="player-title" id="player-title"></h3>
             <div class="badges player-badges" id="player-badge" hidden></div>
           </div>
+          <p class="now-spinning" aria-live="polite">Now spinning</p>
           <canvas class="eq" id="eq" width="320" height="56" aria-hidden="true"></canvas>
           <div class="wave-wrap">
             <canvas id="wave" width="1400" height="180"></canvas>
@@ -110,6 +308,15 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
+    <svg class="footer-tape" viewBox="0 0 86 54" aria-hidden="true">
+      <rect x="1" y="1" width="84" height="52" rx="5" fill="#ffc44d" stroke="#2a151c" stroke-width="2"/>
+      <rect x="8" y="8" width="70" height="26" rx="3" fill="#1a1014"/>
+      <circle cx="26" cy="21" r="8" fill="#f7efe6"/>
+      <circle cx="26" cy="21" r="3" fill="#1a1014"/>
+      <circle cx="60" cy="21" r="8" fill="#f7efe6"/>
+      <circle cx="60" cy="21" r="3" fill="#1a1014"/>
+      <rect x="18" y="40" width="50" height="8" rx="2" fill="#ff5d3a"/>
+    </svg>
     <p>Isaac Young · Music</p>
   </div>
 </footer>
