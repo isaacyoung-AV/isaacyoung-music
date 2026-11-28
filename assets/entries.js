@@ -180,12 +180,12 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "Original with Friends 2 (title TBD)",
+      title: "Jazzy Jeff Demo",
       artist: "Isaac Young",
-      description: "Original recorded with friends. Title still to be confirmed.",
-      audio: "assets/audio/original-with-friends-2-title-tbd.mp3",
-      waveform: "assets/audio/waveforms/original-with-friends-2-title-tbd.json",
-      cover: "assets/audio/covers/original-with-friends-2-title-tbd.svg",
+      description: "Original recorded with friends.",
+      audio: "assets/audio/jazzy-jeff-demo.mp3",
+      waveform: "assets/audio/waveforms/jazzy-jeff-demo.json",
+      cover: "assets/audio/covers/jazzy-jeff-demo.svg",
       kind: "original",
       note: "with friends",
       duration: 119,
