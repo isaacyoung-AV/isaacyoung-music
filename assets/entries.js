@@ -130,10 +130,10 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "Solo Cover (title TBD)",
-      description: "Solo cover, recorded as a laptop/phone video. Title still to be confirmed.",
-      video: "assets/video/solo-cover-title-tbd.mp4",
-      poster: "assets/thumbs/solo-cover-title-tbd.jpg",
+      title: "Incubus - Wish You Were Here (Drum Cover)",
+      description: "Solo drum cover, recorded as a laptop/phone video.",
+      video: "assets/video/wish-you-were-here-drum-cover.mp4",
+      poster: "assets/thumbs/wish-you-were-here-drum-cover.jpg",
       kind: "cover",
       orientation: "portrait",
       placeholder: false
@@ -212,6 +212,18 @@ window.MUSIC_ENTRIES = {
       kind: "original",
       note: "with friends",
       duration: 177,
+      placeholder: false
+    },
+    {
+      title: "Original with Friends (title TBD)",
+      artist: "Isaac Young",
+      description: "Original recorded with friends. Title still to be confirmed.",
+      audio: "assets/audio/original-with-friends-title-tbd.mp3",
+      waveform: "assets/audio/waveforms/original-with-friends-title-tbd.json",
+      cover: "assets/audio/covers/original-with-friends-title-tbd.svg",
+      kind: "original",
+      note: "with friends",
+      duration: 132,
       placeholder: false
     }
   ]
