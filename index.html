@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Young · Music</title>
+<meta name="description" content="Music by Isaac Young: band performances, solo originals and covers, and audio tracks.">
+<meta name="theme-color" content="#100b08">
+<meta property="og:title" content="Isaac Young · Music">
+<meta property="og:description" content="Band performances, solo recordings, and original tracks.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Isaac Young Music, back to top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Isaac Young</span>
+      <span class="brand-sub">Music</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#band">Band</a></li>
+        <li><a href="#solo">Solo</a></li>
+        <li><a href="#tracks">Tracks</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Orlando, FL</p>
+        <h1 id="name">Isaac Young</h1>
+        <p class="tagline">Band performances, solo recordings, and original tracks.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#band">Band videos</a>
+          <a class="btn" href="#solo">Solo videos</a>
+          <a class="btn" href="#tracks">Audio tracks</a>
+        </div>
+      </div>
+      <div class="hero-disc" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="band" class="section" aria-labelledby="band-h">
+    <div class="wrap">
+      <p class="kicker">01 / Band</p>
+      <h2 id="band-h">Band</h2>
+      <p class="lead">Music Isaac played in with bands. Click a thumbnail to watch.</p>
+      <div class="grid" id="band-grid"></div>
+    </div>
+  </section>
+
+  <section id="solo" class="section" aria-labelledby="solo-h">
+    <div class="wrap">
+      <p class="kicker">02 / Solo</p>
+      <h2 id="solo-h">Solo</h2>
+      <p class="lead">Songs and videos Isaac recorded on his own. Originals are his writing; covers are tagged separately.</p>
+      <h3 class="subhead" id="solo-originals-h">Originals</h3>
+      <div class="grid" id="solo-originals"></div>
+      <h3 class="subhead" id="solo-covers-h">Covers</h3>
+      <div class="grid" id="solo-covers"></div>
+    </div>
+  </section>
+
+  <section id="tracks" class="section" aria-labelledby="tracks-h">
+    <div class="wrap">
+      <p class="kicker">03 / Tracks</p>
+      <h2 id="tracks-h">Tracks</h2>
+      <p class="lead">Audio-only recordings. Press play, seek on the waveform, or pick a track from the list.</p>
+
+      <div class="player" id="player">
+        <img class="player-cover" id="player-cover" alt="">
+        <div class="player-main">
+          <div class="player-meta">
+            <p class="player-artist" id="player-artist"></p>
+            <h3 class="player-title" id="player-title"></h3>
+            <span class="badge" id="player-badge" hidden></span>
+          </div>
+          <canvas class="eq" id="eq" width="320" height="56" aria-hidden="true"></canvas>
+          <div class="wave-wrap">
+            <canvas id="wave" width="1400" height="180"></canvas>
+          </div>
+          <div class="player-controls">
+            <button type="button" class="play-btn" id="btn-play" aria-label="Play">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+            </button>
+            <span class="time" id="time-cur">0:00</span>
+            <span class="time-sep">/</span>
+            <span class="time" id="time-dur">0:00</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="track-list" id="track-list"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>Isaac Young · Music</p>
+  </div>
+</footer>
+
+<script src="assets/entries.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
