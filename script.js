@@ -2,8 +2,9 @@
 (function () {
   "use strict";
 
-  const data = window.MUSIC_ENTRIES || { band: [], solo: [], tracks: [] };
-  const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const data = window.MUSIC_ENTRIES || { band: [], solo: [], tracks: [], originals: [], covers: [] };
+  const PLAY_SVG = '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE_SVG = '<svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
 
   function el(tag, attrs, html) {
     const n = document.createElement(tag);
@@ -19,15 +20,27 @@
     return n;
   }
 
+  function isWithFriends(entry) {
+    return /friend/i.test(entry.note || "");
+  }
+
   function kindBadge(entry) {
     const wrap = el("div", { class: "badges" });
     if (entry.placeholder) {
       wrap.appendChild(el("span", { class: "badge badge-placeholder", text: "Placeholder: replace" }));
     }
-    if (entry.kind === "original") wrap.appendChild(el("span", { class: "badge badge-original", text: "Original" }));
-    else if (entry.kind === "cover") wrap.appendChild(el("span", { class: "badge badge-cover", text: "Cover" }));
-    else if (entry.kind === "tbd") wrap.appendChild(el("span", { class: "badge badge-tbd", text: "Type TBD" }));
-    if (entry.note) wrap.appendChild(el("span", { class: "badge badge-note", text: entry.note }));
+    if (entry.kind === "original") {
+      wrap.appendChild(el("span", { class: "badge badge-original", text: "Original" }));
+      if (isWithFriends(entry)) wrap.appendChild(el("span", { class: "badge badge-friends", text: "With Friends" }));
+      else wrap.appendChild(el("span", { class: "badge badge-solo", text: "Solo" }));
+    } else if (entry.kind === "cover") {
+      wrap.appendChild(el("span", { class: "badge badge-cover", text: "Cover" }));
+    } else if (entry.kind === "tbd") {
+      wrap.appendChild(el("span", { class: "badge badge-tbd", text: "Type TBD" }));
+    }
+    if (entry.note && !isWithFriends(entry)) {
+      wrap.appendChild(el("span", { class: "badge badge-note", text: entry.note }));
+    }
     if (entry.videoComingSoon) wrap.appendChild(el("span", { class: "badge badge-soon", text: "Video coming soon" }));
     return wrap.childNodes.length ? wrap : null;
   }
@@ -50,6 +63,7 @@
   }
 
   function loadYouTube(media, id, title) {
+    pauseAudio();
     media.innerHTML = "";
     const iframe = el("iframe", {
       src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0",
@@ -87,7 +101,7 @@
   }
 
   function fileVideo(entry) {
-    const media = el("div", { class: "media" });
+    const media = el("div", { class: "media" + (entry.orientation === "portrait" ? " is-portrait" : "") });
     const v = el("video", {
       controls: true,
       playsinline: true,
@@ -95,6 +109,7 @@
     });
     if (entry.poster) v.setAttribute("poster", entry.poster);
     v.setAttribute("src", entry.video);
+    v.addEventListener("play", pauseAudio);
     media.appendChild(v);
     return media;
   }
@@ -113,12 +128,10 @@
   function videoCard(entry) {
     const card = el("article", { class: "card" + (entry.placeholder ? " is-placeholder" : "") });
     let mediaEl;
-    if (entry.youtubeId && !entry.placeholder) mediaEl = youtubeLite(entry);
-    else if (entry.video && !entry.placeholder) mediaEl = fileVideo(entry);
+    if (entry.youtubeId) mediaEl = youtubeLite(entry);
+    else if (entry.video) mediaEl = fileVideo(entry);
     else mediaEl = placeholderMedia(entry);
-    if (entry.orientation === "portrait") mediaEl.classList.add("is-portrait");
     card.appendChild(mediaEl);
-
     const body = el("div", { class: "card-body" });
     const badges = kindBadge(entry);
     if (badges) body.appendChild(badges);
@@ -128,380 +141,182 @@
     return card;
   }
 
-  function mountVideos(id, entries) {
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) return "0:00";
+    const s = Math.floor(t);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ":" + String(r).padStart(2, "0");
+  }
+
+  /* ---------- Shared audio for original cards ---------- */
+  const audio = new Audio();
+  audio.preload = "metadata";
+  let currentEntry = null;
+  let currentCard = null;
+  const audioCards = [];
+
+  function pausePageVideos() {
+    document.querySelectorAll("video").forEach(function (v) {
+      try { v.pause(); } catch (e) {}
+    });
+  }
+
+  function syncCardUI() {
+    const playing = currentEntry && !audio.paused && !audio.ended;
+    audioCards.forEach(function (item) {
+      const on = playing && item.entry === currentEntry;
+      item.card.classList.toggle("is-playing", on);
+      const btn = item.card.querySelector(".audio-play");
+      if (btn) btn.setAttribute("aria-label", (on ? "Pause " : "Play ") + (item.entry.title || "track"));
+      const fill = item.card.querySelector(".audio-progress-fill");
+      const cur = item.card.querySelector(".audio-time-cur");
+      const durEl = item.card.querySelector(".audio-time-dur");
+      const duration = (item.entry === currentEntry && isFinite(audio.duration) && audio.duration)
+        ? audio.duration
+        : (item.entry.duration || 0);
+      const current = (item.entry === currentEntry) ? (audio.currentTime || 0) : 0;
+      if (fill) fill.style.width = duration ? (Math.min(100, (current / duration) * 100).toFixed(2) + "%") : "0%";
+      if (cur) cur.textContent = fmt(current);
+      if (durEl) durEl.textContent = fmt(duration);
+    });
+  }
+
+  function pauseAudio() {
+    if (!audio.paused) audio.pause();
+    syncCardUI();
+  }
+
+  function playEntry(entry, card) {
+    if (!entry || !entry.audio) return;
+    pausePageVideos();
+    if (currentEntry !== entry) {
+      currentEntry = entry;
+      currentCard = card;
+      audio.src = entry.audio;
+    }
+    audio.play().catch(function () {});
+  }
+
+  function toggleEntry(entry, card) {
+    if (currentEntry === entry && !audio.paused) pauseAudio();
+    else playEntry(entry, card);
+  }
+
+  function seekFromEvent(entry, ev, bar) {
+    if (currentEntry !== entry) {
+      playEntry(entry, ev.currentTarget.closest(".audio-card"));
+    }
+    const rect = bar.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
+    const apply = function () {
+      if (isFinite(audio.duration) && audio.duration) {
+        audio.currentTime = ratio * audio.duration;
+        syncCardUI();
+      }
+    };
+    if (isFinite(audio.duration) && audio.duration) apply();
+    else audio.addEventListener("loadedmetadata", apply, { once: true });
+  }
+
+  function audioCard(entry) {
+    const card = el("article", { class: "card audio-card" + (entry.placeholder ? " is-placeholder" : "") });
+    const media = el("div", { class: "media audio-media" });
+    const platter = el("div", { class: "card-platter", "aria-hidden": "true" });
+    const vinyl = el("div", { class: "vinyl" });
+    vinyl.appendChild(el("span", { class: "vinyl-grooves" }));
+    if (entry.cover) {
+      vinyl.appendChild(el("img", { class: "cover-label", src: entry.cover, alt: "" }));
+    }
+    vinyl.appendChild(el("span", { class: "vinyl-spindle" }));
+    platter.appendChild(vinyl);
+    media.appendChild(platter);
+
+    const playBtn = el("button", {
+      class: "audio-play",
+      type: "button",
+      "aria-label": "Play " + (entry.title || "track")
+    });
+    playBtn.appendChild(el("span", { class: "play-orb" }, PLAY_SVG + PAUSE_SVG));
+    playBtn.addEventListener("click", function () {
+      toggleEntry(entry, card);
+    });
+    media.appendChild(playBtn);
+
+    const timeline = el("div", { class: "audio-timeline" });
+    const cur = el("span", { class: "audio-time audio-time-cur", text: "0:00" });
+    const bar = el("div", { class: "audio-progress", role: "slider", "aria-label": "Seek in " + (entry.title || "track"), tabindex: "0" });
+    const fill = el("span", { class: "audio-progress-fill" });
+    bar.appendChild(fill);
+    const durEl = el("span", { class: "audio-time audio-time-dur", text: fmt(entry.duration || 0) });
+    timeline.appendChild(cur);
+    timeline.appendChild(bar);
+    timeline.appendChild(durEl);
+    bar.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      seekFromEvent(entry, ev, bar);
+    });
+    bar.addEventListener("keydown", function (ev) {
+      if (currentEntry !== entry) playEntry(entry, card);
+      if (!audio.duration) return;
+      if (ev.key === "ArrowRight") { audio.currentTime = Math.min(audio.duration, (audio.currentTime || 0) + 5); syncCardUI(); }
+      if (ev.key === "ArrowLeft") { audio.currentTime = Math.max(0, (audio.currentTime || 0) - 5); syncCardUI(); }
+    });
+    media.appendChild(timeline);
+    card.appendChild(media);
+
+    const body = el("div", { class: "card-body" });
+    const badges = kindBadge(entry);
+    if (badges) body.appendChild(badges);
+    if (entry.artist) body.appendChild(el("p", { class: "card-artist", text: entry.artist }));
+    body.appendChild(el("h3", { text: entry.title || "Untitled" }));
+    if (entry.description) body.appendChild(el("p", { text: entry.description }));
+    card.appendChild(body);
+
+    audioCards.push({ entry: entry, card: card });
+    return card;
+  }
+
+  function entryCard(entry) {
+    if (entry.audio && !entry.youtubeId && !entry.video) return audioCard(entry);
+    return videoCard(entry);
+  }
+
+  function mountCards(id, entries) {
     const root = document.getElementById(id);
     if (!root) return;
     root.innerHTML = "";
-    if (!entries.length) {
-      root.appendChild(el("p", { class: "lead", text: "Nothing here yet." }));
-      return;
-    }
-    entries.forEach(function (e) { root.appendChild(videoCard(e)); });
+    entries.forEach(function (e) { root.appendChild(entryCard(e)); });
   }
 
-  /* ---------- Audio player ---------- */
-  const tracks = data.tracks || [];
-  const audio = new Audio();
-  audio.preload = "metadata";
-  audio.setAttribute("playsinline", "");
-  let audioCtx = null, analyser = null, sourceNode = null;
-  let currentIndex = -1;
-  let wavePeaks = [];
-  let eqRaf = 0, waveRaf = 0;
-  let seeking = false;
-
-  const $cover = document.getElementById("player-cover");
-  const $artist = document.getElementById("player-artist");
-  const $title = document.getElementById("player-title");
-  const $badge = document.getElementById("player-badge");
-  const $btn = document.getElementById("btn-play");
-  const $cur = document.getElementById("time-cur");
-  const $dur = document.getElementById("time-dur");
-  const $wave = document.getElementById("wave");
-  const $eq = document.getElementById("eq");
-  const $list = document.getElementById("track-list");
-  const waveCtx = $wave ? $wave.getContext("2d") : null;
-  const eqCtx = $eq ? $eq.getContext("2d") : null;
-
-  function fmt(t) {
-    if (!isFinite(t) || t < 0) return "0:00";
-    const s = Math.floor(t % 60);
-    const m = Math.floor(t / 60);
-    return m + ":" + String(s).padStart(2, "0");
-  }
-
-  function kindLabel(kind) {
-    if (kind === "original") return "Original";
-    if (kind === "cover") return "Cover";
-    if (kind === "tbd") return "Type TBD";
-    return "";
-  }
-
-  function badgeClass(kind, placeholder) {
-    if (placeholder) return "badge badge-placeholder";
-    if (kind === "original") return "badge badge-original";
-    if (kind === "cover") return "badge badge-cover";
-    if (kind === "tbd") return "badge badge-tbd";
-    return "badge";
-  }
-
-  function ensureGraph() {
-    if (audioCtx) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    audioCtx = new AC();
-    sourceNode = audioCtx.createMediaElementSource(audio);
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 256;
-    analyser.smoothingTimeConstant = 0.75;
-    sourceNode.connect(analyser);
-    analyser.connect(audioCtx.destination);
-  }
-
-  function fallbackPeaks() {
-    const n = 200;
-    const arr = [];
-    for (let i = 0; i < n; i++) {
-      const x = i / n;
-      arr.push(0.18 + 0.55 * Math.abs(Math.sin(x * Math.PI * 8)) * (0.4 + 0.6 * Math.sin(x * Math.PI)));
-    }
-    return arr;
-  }
-
-  function loadWaveform(track) {
-    wavePeaks = fallbackPeaks();
-    drawWave();
-    if (!track.waveform) return Promise.resolve();
-    return fetch(track.waveform)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        if (j && j.peaks && j.peaks.length) {
-          wavePeaks = j.peaks;
-          drawWave();
-        }
-      })
-      .catch(function () {});
-  }
-
-  function drawWave() {
-    if (!waveCtx || !$wave) return;
-    const dpr = window.devicePixelRatio || 1;
-    const cssW = $wave.clientWidth || 700;
-    const cssH = $wave.clientHeight || 88;
-    if ($wave.width !== Math.floor(cssW * dpr) || $wave.height !== Math.floor(cssH * dpr)) {
-      $wave.width = Math.floor(cssW * dpr);
-      $wave.height = Math.floor(cssH * dpr);
-    }
-    const w = $wave.width, h = $wave.height;
-    waveCtx.clearRect(0, 0, w, h);
-    const peaks = wavePeaks.length ? wavePeaks : fallbackPeaks();
-    const n = peaks.length;
-    const gap = Math.max(1, dpr);
-    const barW = Math.max(dpr, w / n - gap);
-    const progress = (audio.duration && isFinite(audio.duration)) ? (audio.currentTime / audio.duration) : 0;
-    const mid = h / 2;
-    for (let i = 0; i < n; i++) {
-      const x = (i / n) * w;
-      const amp = Math.max(0.04, peaks[i]) * (h * 0.46);
-      const played = i / n <= progress;
-      waveCtx.fillStyle = played ? "#e0a24a" : "rgba(181,154,132,0.42)";
-      waveCtx.fillRect(x, mid - amp, barW, amp * 2);
-    }
-    if (progress > 0) {
-      waveCtx.fillStyle = "#f0c078";
-      waveCtx.fillRect(progress * w, 8, Math.max(dpr, 2 * dpr), h - 16);
-    }
-  }
-
-  function tickEq() {
-    if (!eqCtx || !$eq) return;
-    const dpr = window.devicePixelRatio || 1;
-    const cssW = $eq.clientWidth || 320;
-    const cssH = $eq.clientHeight || 72;
-    if ($eq.width !== Math.floor(cssW * dpr) || $eq.height !== Math.floor(cssH * dpr)) {
-      $eq.width = Math.floor(cssW * dpr);
-      $eq.height = Math.floor(cssH * dpr);
-    }
-    const w = $eq.width, h = $eq.height;
-    eqCtx.clearRect(0, 0, w, h);
-    let left = 0, right = 0;
-    if (analyser && !audio.paused) {
-      const bins = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteFrequencyData(bins);
-      let l = 0, r = 0, ln = 0, rn = 0;
-      const mid = Math.floor(bins.length * 0.35);
-      for (let i = 0; i < bins.length; i++) {
-        if (i < mid) { l += bins[i]; ln++; }
-        else { r += bins[i]; rn++; }
-      }
-      left = (ln ? l / ln : 0) / 255;
-      right = (rn ? r / rn : 0) / 255;
-    }
-    function meter(cx, label, value) {
-      const radius = Math.min(h * 0.72, w * 0.18);
-      eqCtx.save();
-      eqCtx.translate(cx, h * 0.86);
-      eqCtx.beginPath();
-      eqCtx.arc(0, 0, radius, Math.PI, 0);
-      eqCtx.strokeStyle = "rgba(196,168,180,0.45)";
-      eqCtx.lineWidth = 3 * dpr;
-      eqCtx.stroke();
-      eqCtx.beginPath();
-      eqCtx.arc(0, 0, radius - 6 * dpr, Math.PI, 0);
-      eqCtx.strokeStyle = "rgba(224,162,74,0.28)";
-      eqCtx.lineWidth = 8 * dpr;
-      eqCtx.stroke();
-      const ang = Math.PI + Math.max(0, Math.min(1, value)) * Math.PI;
-      eqCtx.beginPath();
-      eqCtx.moveTo(0, 0);
-      eqCtx.lineTo(Math.cos(ang) * (radius - 4 * dpr), Math.sin(ang) * (radius - 4 * dpr));
-      eqCtx.strokeStyle = "#f0c078";
-      eqCtx.lineWidth = 2.5 * dpr;
-      eqCtx.lineCap = "round";
-      eqCtx.stroke();
-      eqCtx.beginPath();
-      eqCtx.arc(0, 0, 3.5 * dpr, 0, Math.PI * 2);
-      eqCtx.fillStyle = "#e0a24a";
-      eqCtx.fill();
-      eqCtx.restore();
-      eqCtx.fillStyle = "rgba(196,168,180,0.85)";
-      eqCtx.font = "600 " + (10 * dpr) + "px Outfit, system-ui, sans-serif";
-      eqCtx.textAlign = "center";
-      eqCtx.fillText(label, cx, h - 2 * dpr);
-    }
-    meter(w * 0.28, "VU L", left);
-    meter(w * 0.72, "VU R", right);
-  }
-
-  function loop() {
-    $cur.textContent = fmt(audio.currentTime || 0);
-    if (!seeking) drawWave();
-    tickEq();
-    if (!audio.paused || seeking) {
-      eqRaf = requestAnimationFrame(loop);
-    } else {
-      eqRaf = 0;
-      tickEq();
-      drawWave();
-    }
-  }
-
-  function startLoop() {
-    if (!eqRaf) eqRaf = requestAnimationFrame(loop);
-  }
-
-  function setBadge(track) {
-    $badge.hidden = false;
-    $badge.className = "badges player-badges";
-    $badge.innerHTML = "";
-    const group = kindBadge(track);
-    if (!group) {
-      $badge.hidden = true;
-      return;
-    }
-    while (group.firstChild) $badge.appendChild(group.firstChild);
-  }
-
-  function selectTrack(index, autoplay) {
-    const track = tracks[index];
-    if (!track) return;
-    currentIndex = index;
-    $title.textContent = track.title || "Untitled";
-    $artist.textContent = track.artist || "Isaac Young";
-    $cover.src = track.cover || "";
-    $cover.alt = (track.title || "Track") + " cover";
-    setBadge(track);
-    $dur.textContent = fmt(track.duration || 0);
-    $cur.textContent = "0:00";
-    Array.prototype.forEach.call($list.querySelectorAll(".track-item"), function (n, i) {
-      n.classList.toggle("is-active", i === index);
-    });
-    loadWaveform(track);
-    if (track.placeholder || !track.audio) {
-      audio.removeAttribute("src");
-      audio.load();
-      $btn.disabled = true;
-      $btn.classList.remove("is-playing");
-      $btn.setAttribute("aria-label", "Play unavailable for placeholder");
-      if (document.getElementById("player")) document.getElementById("player").classList.remove("is-playing");
-      return;
-    }
-    $btn.disabled = false;
-    $btn.setAttribute("aria-label", "Play");
-    if (audio.src !== new URL(track.audio, window.location.href).href) {
-      audio.src = track.audio;
-    }
-    if (autoplay) play();
-    else {
-      $btn.classList.remove("is-playing");
-      if (document.getElementById("player")) document.getElementById("player").classList.remove("is-playing");
-    }
-  }
-
-  function play() {
-    const track = tracks[currentIndex];
-    if (!track || !track.audio) return;
-    ensureGraph();
-    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-    audio.play().then(function () {
-      $btn.classList.add("is-playing");
-      $btn.setAttribute("aria-label", "Pause");
-      if (document.getElementById("player")) document.getElementById("player").classList.add("is-playing");
-      startLoop();
-    }).catch(function () {});
-  }
-
-  function pause() {
-    audio.pause();
-    $btn.classList.remove("is-playing");
-    $btn.setAttribute("aria-label", "Play");
-    if (document.getElementById("player")) document.getElementById("player").classList.remove("is-playing");
-  }
-
-  function toggle() {
-    if ($btn.disabled) return;
-    if (audio.paused) play();
-    else pause();
-  }
-
-  function seekFromEvent(ev) {
-    if (!audio.duration || !isFinite(audio.duration) || !tracks[currentIndex] || !tracks[currentIndex].audio) return;
-    const rect = $wave.getBoundingClientRect();
-    const x = ("touches" in ev ? ev.touches[0].clientX : ev.clientX) - rect.left;
-    const ratio = Math.min(1, Math.max(0, x / rect.width));
-    audio.currentTime = ratio * audio.duration;
-    drawWave();
-  }
-
-  function renderTrackList() {
-    $list.innerHTML = "";
-    tracks.forEach(function (track, i) {
-      const li = el("li");
-      const btn = el("button", {
-        class: "track-item" + (track.placeholder ? " is-placeholder" : ""),
-        type: "button"
-      });
-      btn.appendChild(el("img", { src: track.cover || "", alt: "" }));
-      const mid = el("div");
-      mid.appendChild(el("div", { class: "ti-title", text: track.title || "Untitled" }));
-      const subBits = [];
-      if (track.artist) subBits.push(track.artist);
-      if (track.placeholder) subBits.push("Placeholder: replace");
-      else if (track.kind === "tbd") subBits.push("Type TBD");
-      mid.appendChild(el("div", { class: "ti-sub", text: subBits.join(" · ") }));
-      btn.appendChild(mid);
-      const badges = kindBadge(track) || el("div");
-      btn.appendChild(badges);
-      btn.appendChild(el("span", { class: "ti-dur", text: track.duration ? fmt(track.duration) : "" }));
-      btn.addEventListener("click", function () {
-        if (track.placeholder || !track.audio) {
-          selectTrack(i, false);
-          return;
-        }
-        if (currentIndex === i && !audio.paused) pause();
-        else selectTrack(i, true);
-      });
-      li.appendChild(btn);
-      $list.appendChild(li);
-    });
-  }
-
-  $btn.addEventListener("click", toggle);
-  audio.addEventListener("timeupdate", function () {
-    $cur.textContent = fmt(audio.currentTime || 0);
-  });
-  audio.addEventListener("loadedmetadata", function () {
-    if (isFinite(audio.duration)) $dur.textContent = fmt(audio.duration);
-  });
+  audio.addEventListener("timeupdate", syncCardUI);
+  audio.addEventListener("loadedmetadata", syncCardUI);
+  audio.addEventListener("play", syncCardUI);
+  audio.addEventListener("pause", syncCardUI);
   audio.addEventListener("ended", function () {
-    $btn.classList.remove("is-playing");
-    $btn.setAttribute("aria-label", "Play");
-    if (document.getElementById("player")) document.getElementById("player").classList.remove("is-playing");
-    const next = tracks.findIndex(function (t, i) { return i > currentIndex && t.audio && !t.placeholder; });
-    if (next !== -1) selectTrack(next, true);
-    else drawWave();
+    audio.currentTime = 0;
+    syncCardUI();
   });
-  audio.addEventListener("play", startLoop);
-  audio.addEventListener("pause", function () { drawWave(); tickEq(); });
 
-  if ($wave) {
-    $wave.setAttribute("role", "slider");
-    $wave.setAttribute("aria-label", "Seek in track");
-    $wave.addEventListener("pointerdown", function (ev) {
-      seeking = true;
-      $wave.setPointerCapture(ev.pointerId);
-      seekFromEvent(ev);
-    });
-    $wave.addEventListener("pointermove", function (ev) {
-      if (seeking) seekFromEvent(ev);
-    });
-    $wave.addEventListener("pointerup", function () { seeking = false; });
-    $wave.addEventListener("pointercancel", function () { seeking = false; });
-    $wave.addEventListener("keydown", function (ev) {
-      if (!audio.duration) return;
-      if (ev.key === "ArrowRight") { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); drawWave(); }
-      if (ev.key === "ArrowLeft") { audio.currentTime = Math.max(0, audio.currentTime - 5); drawWave(); }
-    });
-    $wave.tabIndex = 0;
-  }
-
-  window.addEventListener("resize", function () { drawWave(); tickEq(); });
   document.addEventListener("keydown", function (ev) {
     if (ev.code !== "Space") return;
     const tag = (ev.target && ev.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || ev.target === $wave) return;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || (ev.target && ev.target.getAttribute("role") === "slider")) return;
+    if (!currentEntry) return;
     ev.preventDefault();
-    toggle();
+    toggleEntry(currentEntry, currentCard);
   });
 
   /* ---------- Boot ---------- */
-  mountVideos("band-grid", data.band || []);
-  const solos = data.solo || [];
-  mountVideos("solo-originals", solos.filter(function (e) { return e.kind === "original"; }));
-  mountVideos("solo-covers", solos.filter(function (e) { return e.kind === "cover"; }));
-  renderTrackList();
-  const firstPlayable = tracks.findIndex(function (t) { return t.audio && !t.placeholder; });
-  selectTrack(firstPlayable === -1 ? 0 : firstPlayable, false);
-  drawWave();
-  tickEq();
+  const covers = (data.covers && data.covers.length)
+    ? data.covers
+    : (data.solo || []).filter(function (e) { return e.kind === "cover"; });
+  const originals = (data.originals && data.originals.length)
+    ? data.originals
+    : (data.solo || []).filter(function (e) { return e.kind === "original"; }).concat(data.tracks || []);
+
+  mountCards("band-grid", data.band || []);
+  mountCards("originals-grid", originals);
+  mountCards("covers-grid", covers);
 })();

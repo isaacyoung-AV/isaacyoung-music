@@ -13,30 +13,30 @@
        placeholder: false
      }
 
-   SOLO (videos Isaac recorded on his own)
-     Same fields as BAND, plus:
-       kind: "original"  // a song he wrote
-            or "cover"   // a cover of someone else's song
+   ORIGINALS (songs Isaac wrote — videos and audio)
+     Video entries use the same fields as BAND, plus kind: "original".
      For a laptop video file instead of YouTube:
-       video: "assets/video/my-song.mp4",   // path relative to the site root
-       poster: "assets/thumbs/my-song.jpg", // optional thumbnail
+       video: "assets/video/my-song.mp4",
+       poster: "assets/thumbs/my-song.jpg",
        youtubeId can be omitted
+     Audio-only originals use the same card grid, with a play button:
+       {
+         title: "Track title",
+         artist: "Artist or project name",
+         description: "Short line",
+         audio: "assets/audio/my-track.mp3",
+         cover: "assets/audio/covers/my-track.svg",
+         kind: "original",
+         note: "with friends",                 // shows a "With Friends" badge
+                                               // omit this for a "Solo" badge
+         videoComingSoon: true,                // optional "Video coming soon" badge
+         duration: 244,                        // seconds, optional
+         placeholder: false
+       }
 
-   TRACKS (audio only — shown in the visual player)
-     {
-       title: "Track title",
-       artist: "Artist or project name",
-       description: "Short line",
-       audio: "assets/audio/my-track.mp3",
-       waveform: "assets/audio/waveforms/my-track.json", // optional precomputed peaks
-       cover: "assets/audio/covers/my-track.svg",
-       kind: "original" | "cover" | "tbd",  // "tbd" until the type is confirmed
-       note: "with friends",                 // optional extra badge
-       videoComingSoon: true,                // optional "Video coming soon" badge
-       youtubeId: "", video: "",             // fill later when a video is ready
-       duration: 244,                        // seconds, optional
-       placeholder: false
-     }
+   COVERS (solo covers and play-alongs)
+     Same fields as BAND, plus kind: "cover".
+     Laptop video: video + poster, omit youtubeId.
 
    File size notes
      GitHub rejects files over 100 MB. Keep audio and video under ~50 MB
@@ -107,7 +107,7 @@ window.MUSIC_ENTRIES = {
     }
   ],
 
-  solo: [
+  originals: [
     {
       title: "Act 58",
       description: "Solo original · video by isaacdrums",
@@ -115,32 +115,6 @@ window.MUSIC_ENTRIES = {
       kind: "original",
       placeholder: false
     },
-    {
-      title: "False Advertising - Personal Space (Drum play along)",
-      description: "Solo cover · video by isaacdrums",
-      youtubeId: "xJyg8G9B4HA",
-      kind: "cover",
-      placeholder: false
-    },
-    {
-      title: "Incubus - Crowded Elevator (cover)",
-      description: "Solo cover · video by isaacdrums",
-      youtubeId: "-7lxROQfUrI",
-      kind: "cover",
-      placeholder: false
-    },
-    {
-      title: "Incubus - Wish You Were Here (Drum Cover)",
-      description: "Solo drum cover, recorded as a laptop/phone video.",
-      video: "assets/video/wish-you-were-here-drum-cover.mp4",
-      poster: "assets/thumbs/wish-you-were-here-drum-cover.jpg",
-      kind: "cover",
-      orientation: "portrait",
-      placeholder: false
-    }
-  ],
-
-  tracks: [
     {
       title: "PickleSalad",
       artist: "Forever My Nightmare",
@@ -281,6 +255,33 @@ window.MUSIC_ENTRIES = {
       duration: 165,
       placeholder: false
     }
+  ],
+
+  covers: [
+    {
+      title: "False Advertising - Personal Space (Drum play along)",
+      description: "Solo cover · video by isaacdrums",
+      youtubeId: "xJyg8G9B4HA",
+      kind: "cover",
+      placeholder: false
+    },
+    {
+      title: "Incubus - Crowded Elevator (cover)",
+      description: "Solo cover · video by isaacdrums",
+      youtubeId: "-7lxROQfUrI",
+      kind: "cover",
+      placeholder: false
+    },
+    {
+      title: "Incubus - Wish You Were Here (Drum Cover)",
+      description: "Solo drum cover, recorded as a laptop/phone video.",
+      video: "assets/video/wish-you-were-here-drum-cover.mp4",
+      poster: "assets/thumbs/wish-you-were-here-drum-cover.jpg",
+      kind: "cover",
+      orientation: "portrait",
+      placeholder: false
+    }
   ]
+
 
 };
