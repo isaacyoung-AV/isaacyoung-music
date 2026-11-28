@@ -52,6 +52,13 @@
 window.MUSIC_ENTRIES = {
   band: [
     {
+      title: "Tonewall Jackson - CTMC",
+      description: "Band performance · video by Luke Shellenberger",
+      youtubeId: "-3Ce8J_QrQ4",
+      highlight: true,
+      placeholder: false
+    },
+    {
       title: "Tonewall Jackson - For All You Know (acoustic)",
       description: "Band performance · video by Luke Shellenberger",
       youtubeId: "9_BTIw-PuCs",
@@ -97,12 +104,6 @@ window.MUSIC_ENTRIES = {
       title: "Slunk - Driver.Man.",
       description: "Band performance · video by Luke Shellenberger",
       youtubeId: "p1SUbF_TZh4",
-      placeholder: false
-    },
-    {
-      title: "Tonewall Jackson - CTMC",
-      description: "Band performance · video by Luke Shellenberger",
-      youtubeId: "-3Ce8J_QrQ4",
       placeholder: false
     }
   ],

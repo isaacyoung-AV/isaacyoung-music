@@ -99,6 +99,7 @@ h2{font-size:clamp(32px,4.4vw,56px);margin-bottom:12px}
 /* AUDIO CARDS — same grid as videos, vinyl + play + progress */
 .badge-solo{background:transparent;color:var(--muted);border:1px solid var(--line2)}
 .badge-friends{background:rgba(240,210,168,.1);color:var(--ice);border:1px solid rgba(240,210,168,.45)}
+.badge-highlight{background:rgba(224,162,74,.16);color:var(--amber-hi);border:1px solid rgba(224,162,74,.45)}
 .audio-media{background:
   radial-gradient(circle at 50% 42%,rgba(224,162,74,.16),transparent 58%),
   #120d09}

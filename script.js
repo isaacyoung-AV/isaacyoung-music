@@ -42,6 +42,7 @@
       wrap.appendChild(el("span", { class: "badge badge-note", text: entry.note }));
     }
     if (entry.videoComingSoon) wrap.appendChild(el("span", { class: "badge badge-soon", text: "Video coming soon" }));
+    if (entry.highlight) wrap.appendChild(el("span", { class: "badge badge-highlight", text: "Highlight" }));
     return wrap.childNodes.length ? wrap : null;
   }
 
