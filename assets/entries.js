@@ -269,6 +269,17 @@ window.MUSIC_ENTRIES = {
       kind: "original",
       duration: 104,
       placeholder: false
+    },
+    {
+      title: "Jamnit Tres",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/jamnit-tres.mp3",
+      waveform: "assets/audio/waveforms/jamnit-tres.json",
+      cover: "assets/audio/covers/jamnit-tres.svg",
+      kind: "original",
+      duration: 165,
+      placeholder: false
     }
   ]
 
