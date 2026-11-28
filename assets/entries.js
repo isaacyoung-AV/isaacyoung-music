@@ -236,6 +236,39 @@ window.MUSIC_ENTRIES = {
       kind: "original",
       duration: 159,
       placeholder: false
+    },
+    {
+      title: "This October Song",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/this-october-song.mp3",
+      waveform: "assets/audio/waveforms/this-october-song.json",
+      cover: "assets/audio/covers/this-october-song.svg",
+      kind: "original",
+      duration: 197,
+      placeholder: false
+    },
+    {
+      title: "Summer Rain Acoustic",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/summer-rain-acoustic.mp3",
+      waveform: "assets/audio/waveforms/summer-rain-acoustic.json",
+      cover: "assets/audio/covers/summer-rain-acoustic.svg",
+      kind: "original",
+      duration: 242,
+      placeholder: false
+    },
+    {
+      title: "Unsure",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/unsure.mp3",
+      waveform: "assets/audio/waveforms/unsure.json",
+      cover: "assets/audio/covers/unsure.svg",
+      kind: "original",
+      duration: 104,
+      placeholder: false
     }
   ]
 
