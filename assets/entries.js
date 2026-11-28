@@ -211,7 +211,7 @@ window.MUSIC_ENTRIES = {
       cover: "assets/audio/covers/original-with-friends-3-title-tbd.svg",
       kind: "original",
       note: "with friends",
-      duration: 131,
+      duration: 177,
       placeholder: false
     }
   ]
