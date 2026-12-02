@@ -253,7 +253,7 @@ window.MUSIC_ENTRIES = {
       waveform: "assets/audio/waveforms/jamnit-tres.json",
       cover: "assets/audio/covers/jamnit-tres.svg",
       kind: "original",
-      duration: 165,
+      duration: 164,
       placeholder: false
     }
   ],
