@@ -209,7 +209,7 @@ window.MUSIC_ENTRIES = {
       cover: "assets/audio/covers/orions-angst.svg",
       kind: "original",
       note: "with friends",
-      duration: 132,
+      duration: 133,
       placeholder: false
     },
     {
