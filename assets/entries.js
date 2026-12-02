@@ -110,17 +110,6 @@ window.MUSIC_ENTRIES = {
 
   originals: [
     {
-      title: "This October Song",
-      artist: "Isaac Young",
-      description: "Original.",
-      audio: "assets/audio/this-october-song.mp3",
-      waveform: "assets/audio/waveforms/this-october-song.json",
-      cover: "assets/audio/covers/this-october-song.svg",
-      kind: "original",
-      duration: 197,
-      placeholder: false
-    },
-    {
       title: "Orion's Groove",
       artist: "Isaac Young",
       description: "Original recorded with friends.",
@@ -147,15 +136,14 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "PickleSalad",
-      artist: "Forever My Nightmare",
-      description: "Original recorded with friends.",
-      audio: "assets/audio/picklesalad.mp3",
-      waveform: "assets/audio/waveforms/picklesalad.json",
-      cover: "assets/audio/covers/picklesalad.svg",
+      title: "This October Song",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/this-october-song.mp3",
+      waveform: "assets/audio/waveforms/this-october-song.json",
+      cover: "assets/audio/covers/this-october-song.svg",
       kind: "original",
-      note: "with friends",
-      duration: 244,
+      duration: 197,
       placeholder: false
     },
     {
@@ -171,33 +159,15 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "Act 58",
-      description: "Solo original · video by isaacdrums",
-      youtubeId: "-6gaF2-HU84",
-      kind: "original",
-      placeholder: false
-    },
-    {
-      title: "Pre Fender Bender",
-      artist: "Isaac Young",
-      description: "Original.",
-      audio: "assets/audio/pre-fender-bender.mp3",
-      waveform: "assets/audio/waveforms/pre-fender-bender.json",
-      cover: "assets/audio/covers/pre-fender-bender.svg",
-      kind: "original",
-      duration: 154,
-      placeholder: false
-    },
-    {
-      title: "OrisAci",
-      artist: "Isaac Young",
+      title: "PickleSalad",
+      artist: "Forever My Nightmare",
       description: "Original recorded with friends.",
-      audio: "assets/audio/orisaci.mp3",
-      waveform: "assets/audio/waveforms/orisaci.json",
-      cover: "assets/audio/covers/orisaci.svg",
+      audio: "assets/audio/picklesalad.mp3",
+      waveform: "assets/audio/waveforms/picklesalad.json",
+      cover: "assets/audio/covers/picklesalad.svg",
       kind: "original",
       note: "with friends",
-      duration: 177,
+      duration: 244,
       placeholder: false
     },
     {
@@ -213,17 +183,6 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
-      title: "Theme Song",
-      artist: "Isaac Young",
-      description: "Original.",
-      audio: "assets/audio/theme-song.mp3",
-      waveform: "assets/audio/waveforms/theme-song.json",
-      cover: "assets/audio/covers/theme-song.svg",
-      kind: "original",
-      duration: 159,
-      placeholder: false
-    },
-    {
       title: "Summer Rain Acoustic",
       artist: "Isaac Young",
       description: "Original.",
@@ -232,6 +191,47 @@ window.MUSIC_ENTRIES = {
       cover: "assets/audio/covers/summer-rain-acoustic.svg",
       kind: "original",
       duration: 242,
+      placeholder: false
+    },
+    {
+      title: "Pre Fender Bender",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/pre-fender-bender.mp3",
+      waveform: "assets/audio/waveforms/pre-fender-bender.json",
+      cover: "assets/audio/covers/pre-fender-bender.svg",
+      kind: "original",
+      duration: 154,
+      placeholder: false
+    },
+    {
+      title: "Act 58",
+      description: "Solo original · video by isaacdrums",
+      youtubeId: "-6gaF2-HU84",
+      kind: "original",
+      placeholder: false
+    },
+    {
+      title: "OrisAci",
+      artist: "Isaac Young",
+      description: "Original recorded with friends.",
+      audio: "assets/audio/orisaci.mp3",
+      waveform: "assets/audio/waveforms/orisaci.json",
+      cover: "assets/audio/covers/orisaci.svg",
+      kind: "original",
+      note: "with friends",
+      duration: 177,
+      placeholder: false
+    },
+    {
+      title: "Theme Song",
+      artist: "Isaac Young",
+      description: "Original.",
+      audio: "assets/audio/theme-song.mp3",
+      waveform: "assets/audio/waveforms/theme-song.json",
+      cover: "assets/audio/covers/theme-song.svg",
+      kind: "original",
+      duration: 159,
       placeholder: false
     },
     {
