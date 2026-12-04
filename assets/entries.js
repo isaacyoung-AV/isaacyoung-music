@@ -7,11 +7,11 @@
    BAND (YouTube video Isaac played in with a band)
      {
        title: "Exact video title",
-       description: "Short line under the title",
        youtubeId: "dQw4w9WgXcQ",  // the ID from youtube.com/watch?v=THIS_PART
        // thumbnail is optional; defaults to https://img.youtube.com/vi/ID/hqdefault.jpg
        placeholder: false
      }
+     Video cards show only the title (no credit/subtitle line).
 
    ORIGINALS (songs Isaac wrote — videos and audio)
      Video entries use the same fields as BAND, plus kind: "original".
@@ -53,56 +53,47 @@ window.MUSIC_ENTRIES = {
   band: [
     {
       title: "Tonewall Jackson - CTMC",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "-3Ce8J_QrQ4",
       highlight: true,
       placeholder: false
     },
     {
       title: "Tonewall Jackson - For All You Know (acoustic)",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "9_BTIw-PuCs",
       placeholder: false
     },
     {
       title: "Flyntlock - One More Round",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "a9nm-dHzzX8",
       placeholder: false
     },
     {
       title: "Tonewall Jackson - Clarity",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "iaoXljYqeEg",
       placeholder: false
     },
     {
       title: "Tonewall Jackson - Bliss",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "lB8KSCKDVyM",
       placeholder: false
     },
     {
       title: "Tonewall Jackson - For All You Know",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "u2KXXMwGb2s",
       placeholder: false
     },
     {
       title: "Flyntlock Legion Show",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "X5bZMoSFUG8",
       placeholder: false
     },
     {
       title: "Blackberry Alley Studio | Driver.Man. Drum Day",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "dR_MRW8RgY4",
       placeholder: false
     },
     {
       title: "Slunk - Driver.Man.",
-      description: "Band performance · video by Luke Shellenberger",
       youtubeId: "p1SUbF_TZh4",
       placeholder: false
     }
@@ -206,7 +197,6 @@ window.MUSIC_ENTRIES = {
     },
     {
       title: "Act 58",
-      description: "Solo original · video by isaacdrums",
       youtubeId: "-6gaF2-HU84",
       kind: "original",
       placeholder: false
@@ -261,21 +251,18 @@ window.MUSIC_ENTRIES = {
   covers: [
     {
       title: "False Advertising - Personal Space (Drum play along)",
-      description: "Solo cover · video by isaacdrums",
       youtubeId: "xJyg8G9B4HA",
       kind: "cover",
       placeholder: false
     },
     {
       title: "Incubus - Crowded Elevator (cover)",
-      description: "Solo cover · video by isaacdrums",
       youtubeId: "-7lxROQfUrI",
       kind: "cover",
       placeholder: false
     },
     {
       title: "Incubus - Wish You Were Here (Drum Cover)",
-      description: "Solo drum cover, recorded as a laptop/phone video.",
       video: "assets/video/wish-you-were-here-drum-cover.mp4",
       poster: "assets/thumbs/wish-you-were-here-drum-cover.jpg",
       kind: "cover",

@@ -138,7 +138,6 @@
     if (badges) body.appendChild(badges);
     if (entry.highlight) body.appendChild(el("p", { class: "card-eyebrow", text: "Featured performance" }));
     body.appendChild(el("h3", { text: entry.title || "Untitled" }));
-    if (entry.description) body.appendChild(el("p", { text: entry.description }));
     card.appendChild(body);
     return card;
   }
