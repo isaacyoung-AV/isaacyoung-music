@@ -285,10 +285,7 @@
       const ratio = duration ? current / duration : 0;
       if (item.wave) item.wave.setProgress(ratio);
       const slider = item.card.querySelector(".wave");
-      if (slider) {
-        slider.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
-        slider.setAttribute("aria-valuetext", fmt(current) + " of " + fmt(duration));
-      }
+      if (slider) setWaveA11y(slider, item.entry, current, duration);
       const cur = item.card.querySelector(".audio-time-cur");
       const durEl = item.card.querySelector(".audio-time-dur");
       if (cur) cur.textContent = fmt(current);
@@ -389,47 +386,118 @@
     playIndex(indexOfEntry(currentEntry) - 1);
   }
 
+  function setWaveA11y(host, entry, current, duration) {
+    const title = (entry && entry.title) || "track";
+    if (!entry || entry !== currentEntry) {
+      host.removeAttribute("role");
+      host.removeAttribute("tabindex");
+      host.removeAttribute("aria-valuemin");
+      host.removeAttribute("aria-valuemax");
+      host.removeAttribute("aria-valuenow");
+      host.removeAttribute("aria-valuetext");
+      host.setAttribute("aria-label", "Waveform for " + title);
+      return;
+    }
+    const ratio = duration ? current / duration : 0;
+    host.setAttribute("role", "slider");
+    host.setAttribute("tabindex", "0");
+    host.setAttribute("aria-label", "Seek in " + title);
+    host.setAttribute("aria-valuemin", "0");
+    host.setAttribute("aria-valuemax", "100");
+    host.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+    host.setAttribute("aria-valuetext", fmt(current) + " of " + fmt(duration));
+  }
+
   function seekTo(entry, ratio) {
-    if (currentEntry !== entry) playEntry(entry);
+    if (currentEntry !== entry) return;
     const apply = function () {
       if (isFinite(audio.duration) && audio.duration) {
         audio.currentTime = ratio * audio.duration;
         syncCardUI();
       }
     };
-    if (isFinite(audio.duration) && audio.duration && currentEntry === entry && audio.readyState >= 1) apply();
+    if (isFinite(audio.duration) && audio.duration && audio.readyState >= 1) apply();
     else audio.addEventListener("loadedmetadata", apply, { once: true });
   }
 
   function bindScrub(host, getEntry) {
+    const MOVE_PX = 8;
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
     let dragging = false;
+    let ignored = false;
+
     function ratioAt(ev) {
       const r = host.getBoundingClientRect();
       return Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
     }
+
+    function isScrubbable(entry) {
+      return !!entry && entry === currentEntry;
+    }
+
+    function reset() {
+      pointerId = null;
+      dragging = false;
+      ignored = false;
+    }
+
     host.addEventListener("pointerdown", function (ev) {
       const entry = getEntry();
-      if (!entry) return;
-      ev.preventDefault();
-      ev.stopPropagation();
+      if (!isScrubbable(entry) || ev.button) return;
+      pointerId = ev.pointerId;
+      startX = ev.clientX;
+      startY = ev.clientY;
+      dragging = false;
+      ignored = false;
+    });
+
+    host.addEventListener("pointermove", function (ev) {
+      if (pointerId === null || ev.pointerId !== pointerId || ignored) return;
+      const entry = getEntry();
+      if (!isScrubbable(entry)) return;
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      if (dragging) {
+        if (isFinite(audio.duration) && audio.duration) {
+          audio.currentTime = ratioAt(ev) * audio.duration;
+          syncCardUI();
+        }
+        return;
+      }
+      if (Math.hypot(dx, dy) <= MOVE_PX) return;
+      // Vertical movement is a scroll; don't seek. Horizontal drag still scrubs.
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        ignored = true;
+        return;
+      }
       dragging = true;
       try { host.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault();
       seekTo(entry, ratioAt(ev));
     });
-    host.addEventListener("pointermove", function (ev) {
-      if (!dragging) return;
+
+    host.addEventListener("pointerup", function (ev) {
+      if (pointerId === null || ev.pointerId !== pointerId) return;
       const entry = getEntry();
-      if (entry === currentEntry && isFinite(audio.duration) && audio.duration) {
-        audio.currentTime = ratioAt(ev) * audio.duration;
-        syncCardUI();
-      }
+      const wasIgnored = ignored;
+      const wasDragging = dragging;
+      const moved = Math.hypot(ev.clientX - startX, ev.clientY - startY) > MOVE_PX;
+      reset();
+      if (wasIgnored || wasDragging || moved || !isScrubbable(entry)) return;
+      ev.preventDefault();
+      seekTo(entry, ratioAt(ev));
     });
-    ["pointerup", "pointercancel"].forEach(function (t) {
-      host.addEventListener(t, function () { dragging = false; });
+
+    host.addEventListener("pointercancel", function (ev) {
+      if (pointerId === null || ev.pointerId !== pointerId) return;
+      reset();
     });
+
     host.addEventListener("keydown", function (ev) {
       const entry = getEntry();
-      if (!entry) return;
+      if (!isScrubbable(entry)) return;
       const keys = { ArrowRight: 5, ArrowLeft: -5, ArrowUp: 10, ArrowDown: -10 };
       if (ev.key === "Home" || ev.key === "End") {
         ev.preventDefault();
@@ -438,7 +506,6 @@
       }
       if (!(ev.key in keys)) return;
       ev.preventDefault();
-      if (currentEntry !== entry) { playEntry(entry); return; }
       if (!audio.duration) return;
       audio.currentTime = Math.min(audio.duration, Math.max(0, (audio.currentTime || 0) + keys[ev.key]));
       syncCardUI();
@@ -474,9 +541,8 @@
     const row = el("div", { class: "wave-row" });
     const cur = el("span", { class: "audio-time audio-time-cur", text: "0:00" });
     const waveHost = el("div", {
-      class: "wave", role: "slider", tabindex: "0",
-      "aria-label": "Seek in " + (entry.title || "track"),
-      "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0"
+      class: "wave",
+      "aria-label": "Waveform for " + (entry.title || "track")
     });
     waveHost.appendChild(el("canvas"));
     const durEl = el("span", { class: "audio-time audio-time-dur", text: fmt(entry.duration || 0) });
