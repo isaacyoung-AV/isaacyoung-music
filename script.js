@@ -572,19 +572,6 @@
   mountCards("originals-grid", originals);
   mountCards("covers-grid", covers);
 
-  // Hero stats, counted from entries.js
-  const stats = document.getElementById("hero-stats");
-  if (stats) {
-    [[(data.band || []).length, "Band videos"], [originals.length, "Originals"], [covers.length, "Covers"]]
-      .forEach(function (s) {
-        if (!s[0]) return;
-        const d = el("div", { class: "stat" });
-        d.appendChild(el("dt", { text: s[1] }));
-        d.appendChild(el("dd", { text: String(s[0]) }));
-        stats.appendChild(d);
-      });
-  }
-
   // "Listen to originals" CTA: scroll to the section and start track 1.
   document.querySelectorAll("[data-play-first]").forEach(function (a) {
     a.addEventListener("click", function () {
