@@ -6,9 +6,21 @@
 <title>Isaac Young · Music</title>
 <meta name="description" content="Music by Isaac Young: band performances, solo originals and covers, and audio tracks.">
 <meta name="theme-color" content="#120d09">
+<link rel="canonical" href="https://isaacyoung-av.github.io/isaacyoung-music/">
+<meta property="og:site_name" content="Isaac Young · Music">
 <meta property="og:title" content="Isaac Young · Music">
-<meta property="og:description" content="Band performances, solo recordings, and original tracks.">
+<meta property="og:description" content="Orlando drummer Isaac Young: band performances, original recordings, and solo drum covers.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://isaacyoung-av.github.io/isaacyoung-music/">
+<meta property="og:image" content="https://isaacyoung-av.github.io/isaacyoung-music/assets/og/og-kit-studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Isaac Young's drum kit in a wood-paneled studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Isaac Young · Music">
+<meta name="twitter:description" content="Orlando drummer Isaac Young: band performances, original recordings, and solo drum covers.">
+<meta name="twitter:image" content="https://isaacyoung-av.github.io/isaacyoung-music/assets/og/og-kit-studio.jpg">
+<link rel="preload" as="image" href="assets/hero/kit-studio.webp" type="image/webp" media="(min-width: 701px)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +46,7 @@
     </a>
     <nav aria-label="Sections">
       <ul>
+        <li class="nav-about"><a href="#about">About</a></li>
         <li><a href="#band">Band</a></li>
         <li><a href="#originals">Originals</a></li>
         <li><a href="#covers">Covers</a></li>
@@ -49,28 +62,37 @@
         <source media="(max-width: 700px)" type="image/webp" srcset="assets/hero/kit-studio-mobile.webp">
         <source media="(max-width: 700px)" srcset="assets/hero/kit-studio-mobile.jpg">
         <source type="image/webp" srcset="assets/hero/kit-studio.webp">
-        <img src="assets/hero/kit-studio.jpg" width="2400" height="780" alt="Isaac Young's drum kit in a wood-paneled studio, Meinl cymbals and sticks on the snare">
+        <img src="assets/hero/kit-studio.jpg" width="2400" height="780" fetchpriority="high" alt="Isaac Young's drum kit in a wood-paneled studio, Meinl cymbals and sticks on the snare">
       </picture>
     </figure>
     <div class="wrap hero-copy">
-      <p class="eyebrow">Orlando, FL · late-night sessions</p>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Orlando, FL · late-night sessions</p>
       <h1 id="name">Isaac Young</h1>
-      <p class="tagline">Band performances, original songs, and solo covers.</p>
+      <p class="tagline">Drums, band performances, original songs, and solo covers.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#band">Band videos</a>
-        <a class="btn" href="#originals">Originals</a>
-        <a class="btn" href="#covers">Covers</a>
+        <a class="btn btn-primary" href="#originals" data-play-first>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Listen to originals
+        </a>
+        <a class="btn" href="#band">Band videos</a>
+        <a class="btn btn-ghost" href="#covers">Covers</a>
       </div>
+    </div>
+  </section>
+
+  <section id="about" class="section about" aria-labelledby="about-h">
+    <div class="wrap about-inner">
+      <p class="kicker">About</p>
+      <h2 id="about-h" class="about-lede">Drummer based in Orlando, FL &mdash; playing in bands, writing originals, and tracking late-night sessions.</h2>
+      <p class="about-body">You&rsquo;ll find live performances with Tonewall Jackson, Flyntlock, and Slunk, original tracks written solo and with friends, and a handful of drum covers and play-alongs.</p>
     </div>
   </section>
 
   <section id="band" class="section" aria-labelledby="band-h">
     <div class="wrap">
-      <p class="kicker">
-        01 / Band
-      </p>
+      <p class="kicker">01 / Band</p>
       <h2 id="band-h">Band</h2>
-      <p class="lead">Music Isaac played in with bands. Click a thumbnail to watch.</p>
+      <p class="lead">Live performances with Tonewall Jackson, Flyntlock, and Slunk. Click a thumbnail to watch.</p>
       <div class="grid" id="band-grid"></div>
     </div>
   </section>
@@ -107,9 +129,42 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p>Isaac Young · Music</p>
+    <div class="footer-brand">
+      <p class="footer-name">Isaac Young</p>
+      <p class="footer-sub">Music · Orlando, FL</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#band">Band</a>
+      <a href="#originals">Originals</a>
+      <a href="#covers">Covers</a>
+      <a href="https://isaacyoung-av.github.io">AV portfolio</a>
+      <a href="#top" class="footer-top">Back to top &uarr;</a>
+    </nav>
   </div>
 </footer>
+
+<div class="np" id="now-playing" role="region" aria-label="Now playing" hidden>
+  <div class="np-inner">
+    <div class="np-meta">
+      <img class="np-cover" id="np-cover" src="assets/audio/covers/orions-groove.svg" alt="" width="44" height="44">
+      <div class="np-text">
+        <p class="np-title" id="np-title">&nbsp;</p>
+        <p class="np-artist" id="np-artist">&nbsp;</p>
+      </div>
+    </div>
+    <div class="np-controls">
+      <button class="np-btn" id="np-prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm3.5 7L19 5v14z"/></svg></button>
+      <button class="np-btn np-play" id="np-play" type="button" aria-label="Play"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+      <button class="np-btn" id="np-next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5l9.5 7L5 19z"/></svg></button>
+    </div>
+    <div class="np-seek">
+      <span class="np-time" id="np-cur">0:00</span>
+      <div class="np-wave wave" id="np-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
+      <span class="np-time" id="np-dur">0:00</span>
+    </div>
+    <button class="np-btn np-close" id="np-close" type="button" aria-label="Stop and close player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button>
+  </div>
+</div>
 
 <script src="assets/entries.js"></script>
 <script src="script.js"></script>

@@ -124,7 +124,7 @@ window.MUSIC_ENTRIES = {
     {
       title: "ElectroPhun",
       artist: "Isaac Young",
-      description: "Solo original. Video coming soon — add a youtubeId or video path later.",
+      description: "Solo original.",
       audio: "assets/audio/electrophun.mp3",
       waveform: "assets/audio/waveforms/electrophun.json",
       cover: "assets/audio/covers/electrophun.svg",
