@@ -263,8 +263,8 @@ window.MUSIC_ENTRIES = {
     },
     {
       title: "Incubus - Wish You Were Here (Drum Cover)",
-      video: "assets/video/wish-you-were-here-drum-cover.mp4",
-      poster: "assets/thumbs/wish-you-were-here-drum-cover.jpg",
+      youtubeId: "dMYk601wpwk",
+      thumbnail: "assets/thumbs/wish-you-were-here-drum-cover.jpg",
       kind: "cover",
       orientation: "portrait",
       placeholder: false

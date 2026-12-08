@@ -77,7 +77,7 @@
   }
 
   function youtubeLite(entry) {
-    const media = el("div", { class: "media" });
+    const media = el("div", { class: "media" + (entry.orientation === "portrait" ? " is-portrait" : "") });
     const id = entry.youtubeId;
     const title = entry.title || "Video";
     const btn = el("button", {
