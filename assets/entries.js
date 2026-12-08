@@ -50,6 +50,16 @@
    ============================================================================= */
 
 window.MUSIC_ENTRIES = {
+  // Featured row at the top of the page (after the header). Each item points at an
+  // existing entry below by its youtubeId, so nothing is duplicated.
+  // label: small tag shown on the card. backdrop: "blur" fills the tall 9:16 frame
+  // behind a 16:9 thumbnail with a blurred copy of that same thumbnail.
+  featured: [
+    { youtubeId: "-3Ce8J_QrQ4", label: "Band", backdrop: "blur" },
+    { youtubeId: "dMYk601wpwk", label: "Cover" },
+    { youtubeId: "-6gaF2-HU84", label: "Original", backdrop: "blur" }
+  ],
+
   band: [
     {
       title: "Tonewall Jackson - CTMC",

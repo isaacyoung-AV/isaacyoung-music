@@ -269,3 +269,22 @@ body.has-player{padding-bottom:88px}
   .np{transition:none}
   .card,.media img,.audio-media .vinyl{transition:none}
 }
+
+/* FEATURED ROW (top of page: one band, one cover, one original) */
+.featured{padding:80px 0 88px}
+.featured h2{margin-bottom:36px}
+.featured-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+/* Desktop: all three frames share the tall 9:16 shape. Mobile (stacked): each keeps its own shape. */
+.featured-card .media .media-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.5) saturate(1.1);transform:scale(1.25);pointer-events:none}
+.featured-card .media.has-backdrop .yt-lite{background:transparent}
+.featured-card .media.has-backdrop .yt-lite img{object-fit:contain}
+.featured-card .media iframe{object-fit:contain}
+.featured-label{position:absolute;left:14px;top:14px;z-index:3;padding:6px 12px;border-radius:999px;font:700 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#120d09;background:var(--amber);box-shadow:0 6px 18px -8px rgba(0,0,0,.7);pointer-events:none}
+.featured-card .card-body h3{font-size:19px}
+@media (min-width:860px){
+  .featured-grid{grid-template-columns:repeat(3,1fr);gap:26px}
+  .featured-card .media{aspect-ratio:9/16;background:#120d09}
+}
+@media (max-width:859px){
+  .featured{padding:64px 0 68px}
+}

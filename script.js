@@ -65,7 +65,9 @@
 
   function loadYouTube(media, id, title) {
     pauseAudio();
+    const keepLabel = media.querySelector(".featured-label");
     media.innerHTML = "";
+    if (keepLabel) media.appendChild(keepLabel);
     const iframe = el("iframe", {
       src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0",
       title: title || "YouTube video",
@@ -126,17 +128,30 @@
     return media;
   }
 
-  function videoCard(entry) {
-    const card = el("article", { class: "card" + (entry.placeholder ? " is-placeholder" : "") + (entry.highlight ? " is-featured" : "") });
+  // opts (Featured row only): { featured: true, label: "Band", backdrop: "blur" }
+  function videoCard(entry, opts) {
+    opts = opts || {};
+    const inFeatured = !!opts.featured;
+    const card = el("article", { class: "card" + (entry.placeholder ? " is-placeholder" : "") + (entry.highlight && !inFeatured ? " is-featured" : "") + (inFeatured ? " featured-card" : "") });
     let mediaEl;
     if (entry.youtubeId) mediaEl = youtubeLite(entry);
     else if (entry.video) mediaEl = fileVideo(entry);
     else mediaEl = placeholderMedia(entry);
+    if (inFeatured) {
+      if (opts.backdrop === "blur") {
+        const thumb = mediaEl.querySelector("img");
+        if (thumb) {
+          mediaEl.classList.add("has-backdrop");
+          mediaEl.insertBefore(el("img", { class: "media-backdrop", src: thumb.getAttribute("src"), alt: "", "aria-hidden": "true" }), mediaEl.firstChild);
+        }
+      }
+      if (opts.label) mediaEl.appendChild(el("span", { class: "featured-label", text: opts.label }));
+    }
     card.appendChild(mediaEl);
     const body = el("div", { class: "card-body" });
     const badges = kindBadge(entry);
-    if (badges) body.appendChild(badges);
-    if (entry.highlight) body.appendChild(el("p", { class: "card-eyebrow", text: "Featured performance" }));
+    if (badges && !inFeatured) body.appendChild(badges);
+    if (entry.highlight && !inFeatured) body.appendChild(el("p", { class: "card-eyebrow", text: "Featured performance" }));
     body.appendChild(el("h3", { text: entry.title || "Untitled" }));
     card.appendChild(body);
     return card;
@@ -632,6 +647,17 @@
   const originals = (data.originals && data.originals.length)
     ? data.originals
     : (data.solo || []).filter(function (e) { return e.kind === "original"; }).concat(data.tracks || []);
+
+  // Featured row: look each youtubeId up in the existing lists and reuse that entry.
+  (function mountFeatured() {
+    const root = document.getElementById("featured-grid");
+    if (!root || !data.featured) return;
+    const all = (data.band || []).concat(covers, originals);
+    data.featured.forEach(function (f) {
+      const entry = all.filter(function (e) { return e.youtubeId && e.youtubeId === f.youtubeId; })[0];
+      if (entry) root.appendChild(videoCard(entry, { featured: true, label: f.label, backdrop: f.backdrop }));
+    });
+  })();
 
   mountCards("band-grid", data.band || []);
   mountCards("originals-grid", originals);
