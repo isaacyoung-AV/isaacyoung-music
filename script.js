@@ -253,6 +253,7 @@
   let currentEntry = null;
   let currentCard = null;
   const audioCards = [];   // { entry, card, wave } in playlist order
+  const featuredAudioCards = [];   // featured-row mirrors of audio entries (not part of the playlist order)
 
   const np = {
     root: document.getElementById("now-playing"),
@@ -287,7 +288,7 @@
 
   function syncCardUI() {
     const playing = !!currentEntry && !audio.paused && !audio.ended;
-    audioCards.forEach(function (item) {
+    audioCards.concat(featuredAudioCards).forEach(function (item) {
       const isCur = item.entry === currentEntry;
       const on = playing && isCur;
       item.card.classList.toggle("is-playing", on);
@@ -527,9 +528,12 @@
   }
 
   let trackNo = 0;
-  function audioCard(entry) {
-    trackNo += 1;
-    const card = el("article", { class: "card audio-card" + (entry.placeholder ? " is-placeholder" : "") });
+  // opts (Featured row only): { featured: true, label: "Original", image: "..." }
+  function audioCard(entry, opts) {
+    opts = opts || {};
+    const inFeatured = !!opts.featured;
+    if (!inFeatured) trackNo += 1;
+    const card = el("article", { class: "card audio-card" + (entry.placeholder ? " is-placeholder" : "") + (inFeatured ? " featured-card featured-audio" : "") });
     // Subtle per-track variety: shift the warm glow position + vinyl tilt.
     const seed = (entry.title || "").split("").reduce(function (a, ch) { return (a * 31 + ch.charCodeAt(0)) >>> 0; }, 7);
     card.style.setProperty("--glow-x", (24 + (seed % 52)) + "%");
@@ -537,6 +541,10 @@
     card.style.setProperty("--tilt", ((seed >> 9) % 360) + "deg");
 
     const media = el("div", { class: "media audio-media" });
+    if (inFeatured && opts.image) {
+      media.classList.add("has-photo");
+      media.appendChild(el("img", { class: "featured-photo", src: opts.image, alt: "", loading: "lazy" }));
+    }
     const platter = el("div", { class: "card-platter", "aria-hidden": "true" });
     const vinyl = el("div", { class: "vinyl" });
     vinyl.appendChild(el("span", { class: "vinyl-grooves" }));
@@ -544,7 +552,8 @@
     vinyl.appendChild(el("span", { class: "vinyl-spindle" }));
     platter.appendChild(vinyl);
     media.appendChild(platter);
-    media.appendChild(el("span", { class: "track-no", "aria-hidden": "true", text: String(trackNo).padStart(2, "0") }));
+    if (!inFeatured) media.appendChild(el("span", { class: "track-no", "aria-hidden": "true", text: String(trackNo).padStart(2, "0") }));
+    if (inFeatured && opts.label) media.appendChild(el("span", { class: "featured-label", text: opts.label }));
 
     const playBtn = el("button", { class: "audio-play", type: "button", "aria-label": "Play " + (entry.title || "track") });
     playBtn.appendChild(el("span", { class: "play-orb" }, PLAY_SVG + PAUSE_SVG));
@@ -561,7 +570,8 @@
     waveHost.appendChild(el("canvas"));
     const durEl = el("span", { class: "audio-time audio-time-dur", text: fmt(entry.duration || 0) });
     row.appendChild(cur); row.appendChild(waveHost); row.appendChild(durEl);
-    card.appendChild(row);
+    if (inFeatured) media.appendChild(row);
+    else card.appendChild(row);
 
     const wave = new Wave(waveHost, { bar: 2, gap: 1 });
     loadPeaks(entry.waveform).then(function (p) { wave.setPeaks(p); });
@@ -569,13 +579,13 @@
 
     const body = el("div", { class: "card-body" });
     const badges = kindBadge(entry);
-    if (badges) body.appendChild(badges);
-    if (entry.artist) body.appendChild(el("p", { class: "card-artist", text: entry.artist }));
+    if (badges && !inFeatured) body.appendChild(badges);
+    if (entry.artist && !inFeatured) body.appendChild(el("p", { class: "card-artist", text: entry.artist }));
     body.appendChild(el("h3", { text: entry.title || "Untitled" }));
-    if (entry.description) body.appendChild(el("p", { text: entry.description }));
+    if (entry.description && !inFeatured) body.appendChild(el("p", { text: entry.description }));
     card.appendChild(body);
 
-    audioCards.push({ entry: entry, card: card, wave: wave });
+    (inFeatured ? featuredAudioCards : audioCards).push({ entry: entry, card: card, wave: wave });
     return card;
   }
 
@@ -654,8 +664,14 @@
     if (!root || !data.featured) return;
     const all = (data.band || []).concat(covers, originals);
     data.featured.forEach(function (f) {
-      const entry = all.filter(function (e) { return e.youtubeId && e.youtubeId === f.youtubeId; })[0];
-      if (entry) root.appendChild(videoCard(entry, { featured: true, label: f.label, backdrop: f.backdrop }));
+      const entry = all.filter(function (e) {
+        if (f.youtubeId) return e.youtubeId && e.youtubeId === f.youtubeId;
+        return f.title && (e.title || "").toLowerCase() === f.title.toLowerCase();
+      })[0];
+      if (!entry) return;
+      const opts = { featured: true, label: f.label, image: f.image };
+      if (entry.audio && !entry.youtubeId && !entry.video) root.appendChild(audioCard(entry, opts));
+      else root.appendChild(videoCard(entry, opts));
     });
   })();
 
