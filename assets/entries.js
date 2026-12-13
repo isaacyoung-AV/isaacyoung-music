@@ -57,7 +57,7 @@ window.MUSIC_ENTRIES = {
   // artwork for an audio-only featured track (instead of its vinyl-style SVG cover).
   featured: [
     { youtubeId: "-3Ce8J_QrQ4", label: "Band" },
-    { youtubeId: "-7lxROQfUrI", label: "Cover" },
+    { youtubeId: "SsF3BKlsc4Y", label: "Cover" },
     { title: "ElectroPhun", label: "Original", image: "assets/thumbs/electrophun-featured.jpg" }
   ],
 
@@ -268,7 +268,7 @@ window.MUSIC_ENTRIES = {
     },
     {
       title: "Incubus - Crowded Elevator (cover)",
-      youtubeId: "-7lxROQfUrI",
+      youtubeId: "SsF3BKlsc4Y",
       kind: "cover",
       placeholder: false
     },
