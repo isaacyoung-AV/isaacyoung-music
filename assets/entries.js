@@ -58,7 +58,7 @@ window.MUSIC_ENTRIES = {
   featured: [
     { youtubeId: "-3Ce8J_QrQ4", label: "Band" },
     { youtubeId: "SsF3BKlsc4Y", label: "Cover" },
-    { title: "ElectroPhun", label: "Original", image: "assets/thumbs/electrophun-featured.jpg" }
+    { youtubeId: "7pVDWpDE86k", label: "Original" }
   ],
 
   band: [
@@ -112,6 +112,12 @@ window.MUSIC_ENTRIES = {
 
   originals: [
     {
+      title: "ElectroPhun",
+      youtubeId: "7pVDWpDE86k",
+      kind: "original",
+      placeholder: false
+    },
+    {
       title: "Orion's Groove",
       artist: "Isaac Young",
       description: "Original recorded with friends.",
@@ -131,9 +137,6 @@ window.MUSIC_ENTRIES = {
       waveform: "assets/audio/waveforms/electrophun.json",
       cover: "assets/audio/covers/electrophun.svg",
       kind: "original",
-      videoComingSoon: true,
-      youtubeId: "",
-      video: "",
       duration: 184,
       placeholder: false
     },
