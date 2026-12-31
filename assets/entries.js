@@ -211,7 +211,7 @@ window.MUSIC_ENTRIES = {
     },
     {
       title: "The Beholder",
-      artist: "Isaac Young",
+      artist: "SDTF",
       description: "Original recorded with friends.",
       audio: "assets/audio/the-beholder.mp3",
       waveform: "assets/audio/waveforms/the-beholder.json",
