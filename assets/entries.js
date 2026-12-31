@@ -210,6 +210,18 @@ window.MUSIC_ENTRIES = {
       placeholder: false
     },
     {
+      title: "The Beholder",
+      artist: "Isaac Young",
+      description: "Original recorded with friends.",
+      audio: "assets/audio/the-beholder.mp3",
+      waveform: "assets/audio/waveforms/the-beholder.json",
+      cover: "assets/audio/covers/the-beholder.svg",
+      kind: "original",
+      note: "with friends",
+      duration: 155,
+      placeholder: false
+    },
+    {
       title: "Act 58",
       youtubeId: "-6gaF2-HU84",
       kind: "original",
